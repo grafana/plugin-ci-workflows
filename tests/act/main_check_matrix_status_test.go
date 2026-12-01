@@ -16,8 +16,9 @@ func TestCheckMatrixStatus(t *testing.T) {
 	}{
 		{name: "success", results: "success", expectSuccess: true},
 		{name: "both jobs succeeded", results: "success,success", expectSuccess: true},
-		{name: "resolver failed and tests skipped", results: "failure,skipped", expectSuccess: false},
-		{name: "tests skipped", results: "success,skipped", expectSuccess: false},
+		{name: "failure and skipped returns success=false", results: "failure,skipped", expectSuccess: false},
+		{name: "success and skipped returns success=false", results: "success,skipped", expectSuccess: false},
+		{name: "success and cancelled returns success=false", results: "success,cancelled", expectSuccess: false},
 		{name: "failure", results: "failure", expectSuccess: false},
 		{name: "cancelled", results: "cancelled", expectSuccess: false},
 	} {
