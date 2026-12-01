@@ -852,7 +852,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.2":
+"@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.3":
   version: 1.2.3
   resolution: "@es-joy/jsdoccomment@npm:1.2.3"
   dependencies:
@@ -5423,12 +5423,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.5.7":
-  version: 65.5.7
-  resolution: "eslint-plugin-jsdoc@npm:65.5.7"
+"eslint-plugin-jsdoc@npm:65.6.0":
+  version: 65.6.0
+  resolution: "eslint-plugin-jsdoc@npm:65.6.0"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
-    "@es-joy/jsdoccomment": "npm:~1.2.2"
+    "@es-joy/jsdoccomment": "npm:~1.2.3"
     "@es-joy/resolve.exports": "npm:1.2.0"
     "@typescript-eslint/utils": "npm:^8.74.0"
     are-docs-informative: "npm:^0.1.1"
@@ -5449,7 +5449,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/8c3b23eac51dc8783d3e0d26744ae0b6b2822ca1da9bde901a3d6f9576a466425d9fcc5919d0e4e359637186e9d40598f31c9f699ed1c142e7b8c7db89d37046
+  checksum: 10c0/bf5ae901900e03cf816299fa9f18c4d4500392c4f4a9a83c772b0992156b55d6d7a6475bfe9744ea01d9766dac2761f39f0d09fcd1a5bbc532273c503290c339
   languageName: node
   linkType: hard
 
@@ -9717,7 +9717,7 @@ __metadata:
     css-loader: "npm:7.1.5"
     eslint: "npm:9.39.5"
     eslint-config-prettier: "npm:10.1.9"
-    eslint-plugin-jsdoc: "npm:65.5.7"
+    eslint-plugin-jsdoc: "npm:65.6.0"
     eslint-plugin-react: "npm:7.37.5"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-webpack-plugin: "npm:6.0.0"
