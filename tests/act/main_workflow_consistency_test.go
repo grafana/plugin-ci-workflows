@@ -161,9 +161,9 @@ func TestPlaywrightEnterpriseNightlyRegistryIsWired(t *testing.T) {
 		cdWf.Jobs["ci"].With["run-playwright-with-enterprise-nightly-registry"],
 	)
 
-	for _, tc := range []struct{ file, ciJob, composeFileInput string }{
-		{file: "playwright.yml", ciJob: "playwright", composeFileInput: "docker-compose-file"},
-		{file: "playwright-docker.yml", ciJob: "playwright-docker", composeFileInput: "grafana-compose-file"},
+	for _, tc := range []struct{ file, ciJob, composeFileInput, startStep, earlyStartStep string }{
+		{file: "playwright.yml", ciJob: "playwright", composeFileInput: "docker-compose-file", startStep: "Start Grafana (with credentials)", earlyStartStep: "Start Grafana"},
+		{file: "playwright-docker.yml", ciJob: "playwright-docker", composeFileInput: "grafana-compose-file", startStep: "Start Grafana"},
 	} {
 		t.Run(tc.file, func(t *testing.T) {
 			t.Parallel()
@@ -189,13 +189,23 @@ func TestPlaywrightEnterpriseNightlyRegistryIsWired(t *testing.T) {
 			resolve := stepIndex("Resolve Grafana repository")
 			login := stepIndex("Log in to enterprise nightly registry")
 			check := stepIndex("Check docker-compose setup supports GRAFANA_REPOSITORY")
-			start := stepIndex("Start Grafana")
+			start := stepIndex(tc.startStep)
 			for name, idx := range map[string]int{"resolve": resolve, "login": login, "check": check, "start": start} {
 				require.GreaterOrEqualf(t, idx, 0, "%s: missing %s step", tc.file, name)
 			}
 			require.Less(t, resolve, login, "the private repository guard must run before logging in")
 			require.Less(t, login, check)
 			require.Less(t, check, start, "the compose check must run before Grafana starts")
+
+			if tc.earlyStartStep != "" {
+				// Grafana is started before the npm install unless credentials are needed, which is before the
+				// repository override exists. The override must delay the start to the step after the check.
+				early := stepIndex(tc.earlyStartStep)
+				require.GreaterOrEqual(t, early, 0, "%s: missing %s step", tc.file, tc.earlyStartStep)
+				require.Less(t, early, resolve, "%s: the early start runs before the repository override", tc.file)
+				require.Contains(t, steps[early].If, "inputs.enterprise-nightly-registry == ''", "the early start must be skipped when the registry is set")
+				require.Contains(t, steps[start].If, "inputs.enterprise-nightly-registry != ''", "the late start must run when the registry is set")
+			}
 
 			require.Equal(t, "grafana-repository", steps[resolve].ID)
 			require.Equal(t, "${{ inputs.enterprise-nightly-registry }}", steps[resolve].Env["ENTERPRISE_NIGHTLY_REGISTRY"])

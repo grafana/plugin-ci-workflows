@@ -354,6 +354,17 @@ on:
         type: string
         required: false
         default: "grafana"
+      private-artifacts:
+        description: |
+          If true, upload the plugin ZIPs to the private GCS bucket `integration-artifacts-private`
+          instead of the public `integration-artifacts` bucket. Use it for security releases.
+          The `gcs-*` outputs keep the `https://storage.googleapis.com/<bucket>/...` format, but those URLs
+          cannot be downloaded anonymously. Workflows of the `grafana` GitHub organization can download them
+          with GitHub OIDC (`id-token: write`): `grafana/shared-workflows/actions/login-to-gcs` with
+          `use_wif_auth: true`, then `gcloud storage cp gs://<bucket>/<path> .`.
+        type: boolean
+        required: false
+        default: false
 
       # Options for testing the workflow itself.
       testing:
@@ -446,9 +457,9 @@ env:
   DEFAULT_NODE_VERSION: "24"
   DEFAULT_GO_VERSION: "1.27.3"
   DEFAULT_GOLANGCI_LINT_VERSION: "2.15.0"
-  DEFAULT_TRUFFLEHOG_VERSION: "3.100.0"
+  DEFAULT_TRUFFLEHOG_VERSION: "3.100.1"
   DEFAULT_MAGE_VERSION: "1.17.2"
-  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.41.0"
+  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.57.0"
   DEFAULT_PLUGIN_DOCS_CLI_VERSION: "1.0.0"
 
   # Default plugin-validator configuration, used when no configuration is provided by the caller.
@@ -464,10 +475,8 @@ env:
         enabled: false
       org:
         enabled: false
-      sponsorshiplink:
-        enabled: false
 
-  GCS_ARTIFACTS_BUCKET: integration-artifacts
+  GCS_ARTIFACTS_BUCKET: ${{ inputs.private-artifacts && 'integration-artifacts-private' || 'integration-artifacts' }}
   VAULT_INSTANCE: ops
 
 jobs:
