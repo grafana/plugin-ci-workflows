@@ -5423,9 +5423,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jsdoc@npm:65.6.0":
-  version: 65.6.0
-  resolution: "eslint-plugin-jsdoc@npm:65.6.0"
+"eslint-plugin-jsdoc@npm:65.6.1":
+  version: 65.6.1
+  resolution: "eslint-plugin-jsdoc@npm:65.6.1"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
     "@es-joy/jsdoccomment": "npm:~1.2.3"
@@ -5449,7 +5449,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/bf5ae901900e03cf816299fa9f18c4d4500392c4f4a9a83c772b0992156b55d6d7a6475bfe9744ea01d9766dac2761f39f0d09fcd1a5bbc532273c503290c339
+  checksum: 10c0/fe0563723150032666c887b9a7eddd446c2657918e0e790d03589aede213f058ea961ee5a2f20bf4465fa69c42a1d5eefb339d6379c8a8d83f2601220637fcf0
   languageName: node
   linkType: hard
 
@@ -9717,7 +9717,7 @@ __metadata:
     css-loader: "npm:7.1.5"
     eslint: "npm:9.39.5"
     eslint-config-prettier: "npm:10.1.9"
-    eslint-plugin-jsdoc: "npm:65.6.0"
+    eslint-plugin-jsdoc: "npm:65.6.1"
     eslint-plugin-react: "npm:7.37.5"
     eslint-plugin-react-hooks: "npm:7.1.1"
     eslint-webpack-plugin: "npm:6.0.0"
