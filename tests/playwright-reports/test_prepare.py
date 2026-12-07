@@ -2,13 +2,13 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import stat
+import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 import zipfile
-import sys
+from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[2] / "actions/internal/playwright-reports")
@@ -56,25 +56,26 @@ class PrepareTest(unittest.TestCase):
             ("unexpanded limit", [("index.html", "page")], 1, 5),
             ("entry limit", [("index.html", "page")], 100, 0),
         ]:
-            with self.subTest(name=name), tempfile.TemporaryDirectory() as root:
-                with (
-                    zipfile.ZipFile(io.BytesIO(archive_bytes(entries))) as archive,
-                    self.assertRaises(ValueError),
-                ):
-                    prepare.extract_report(archive, Path(root) / "stage", size, count)
+            with (
+                self.subTest(name=name),
+                tempfile.TemporaryDirectory() as root,
+                zipfile.ZipFile(io.BytesIO(archive_bytes(entries))) as archive,
+                self.assertRaises(ValueError),
+            ):
+                prepare.extract_report(archive, Path(root) / "stage", size, count)
 
     def test_run_with_partial_matrix_and_retry(self):
         # The producer's test outcome is independent of whether it produced a report.
+        data = archive_bytes(
+            [
+                ("index.html", "report"),
+                ("data/screenshot.png", b"png"),
+                ("data/trace.zip", b"trace"),
+            ]
+        )
         for attempt in (1, 2):
             with self.subTest(attempt=attempt), tempfile.TemporaryDirectory() as root:
                 path = Path(root)
-                data = archive_bytes(
-                    [
-                        ("index.html", "report"),
-                        ("data/screenshot.png", b"png"),
-                        ("data/trace.zip", b"trace"),
-                    ]
-                )
                 artifact = {
                     "name": "playwright-report-grafana-vnightly-42",
                     "expired": False,

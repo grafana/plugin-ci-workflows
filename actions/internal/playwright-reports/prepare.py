@@ -3,14 +3,13 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import stat
 import subprocess
 import tempfile
 import zipfile
-
+from pathlib import Path
 
 # Shared across the entire matrix. Runs recording videos can approach 1 GiB.
 MAX_REPORTS = 64
