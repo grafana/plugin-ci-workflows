@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ACT_VERSION: "0.2.89"
+  ACT_VERSION: "0.2.99"
 
 permissions:
   contents: read
@@ -92,7 +92,7 @@ jobs:
         shell: bash
 
       - name: Setup Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: tests/act/go.mod
           cache-dependency-path: tests/act/go.sum
@@ -117,7 +117,7 @@ jobs:
       # detailed table and full failure messages for failed tests only.
       - name: Publish test report
         if: ${{ !cancelled() }}
-        uses: mikepenz/action-junit-report@a9170d5795813c01ab4901ffb045b52bab4ab09d # v6.5.0
+        uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
         with:
           report_paths: ${{ runner.temp }}/act-tests.xml
           detailed_summary: true

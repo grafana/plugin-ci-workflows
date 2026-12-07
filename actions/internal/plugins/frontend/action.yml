@@ -16,6 +16,18 @@ inputs:
       If true, the root of the plugin repository must contain a `.npmrc` file.
     required: false
     default: "false"
+  run-lint:
+    description: Whether to run the `lint` script.
+    required: false
+    default: "true"
+  run-typecheck:
+    description: Whether to run the `typecheck` script.
+    required: false
+    default: "true"
+  run-tests:
+    description: Whether to run the `test:ci` script.
+    required: false
+    default: "true"
 
 runs:
   using: composite
@@ -43,7 +55,7 @@ runs:
 
     - name: Detect package manager
       id: package-manager
-      uses: grafana/plugin-actions/package-manager-detect@package-manager-detect/v1.0.1
+      uses: grafana/plugin-actions/package-manager-detect@package-manager-detect/v1.1.1
       with:
         working-directory: ${{ inputs.plugin-directory }}
 
@@ -53,16 +65,19 @@ runs:
       run: ${{ steps.package-manager.outputs.frozenInstallCmd }}
 
     - name: Lint
+      if: inputs.run-lint == 'true'
       shell: bash
       working-directory: ${{ inputs.plugin-directory }}
       run: ${{ steps.package-manager.outputs.runCmd }} lint
 
     - name: Typecheck
+      if: inputs.run-typecheck == 'true'
       shell: bash
       working-directory: ${{ inputs.plugin-directory }}
       run: ${{ steps.package-manager.outputs.runCmd }} typecheck
 
     - name: Test
+      if: inputs.run-tests == 'true'
       shell: bash
       working-directory: ${{ inputs.plugin-directory }}
       run: ${{ steps.package-manager.outputs.runCmd }} test:ci
@@ -70,4 +85,13 @@ runs:
     - name: Build
       shell: bash
       working-directory: ${{ inputs.plugin-directory }}
-      run: ${{ steps.package-manager.outputs.runCmd }} build
+      env:
+        SECRETS_JSON: ${{ steps.get-secrets.outputs.secrets || '{}' }}
+      run: |
+        while IFS= read -r key; do
+          [[ "$key" =~ ^[A-Z_][A-Z0-9_]*$ ]] || { echo "::error::invalid secret name: $key"; exit 1; }
+          export "$key=$(jq -r --arg k "$key" '.[$k]' <<<"$SECRETS_JSON")"
+        done < <(jq -r 'keys[]' <<<"$SECRETS_JSON")
+        unset SECRETS_JSON
+
+        ${{ steps.package-manager.outputs.runCmd }} build

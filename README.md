@@ -14,6 +14,7 @@ The plugin-ci-workflows repository centralizes and standardizes the CI/CD proces
 - **Plugin Packaging**: Automated signing and ZIP packaging for multiple architectures
 - **Deployment Pipeline**: Automated publishing to Grafana Plugin Catalog and Grafana Cloud
 - **Documentation Publishing**: Automated docs publishing to Grafana website
+- **Catalog Docs**: Validates and packages multi-page plugin catalog docs when `docsPath` is set in `plugin.json`
 
 
 ## 🚀 Quick Start
@@ -38,9 +39,10 @@ This repository is maintained by the Grafana Catalog team (`@grafana/grafana-cat
 ### Development Workflow
 
 1. Make changes to workflows or actions
-2. Test changes using the examples in your fork
-3. Submit a pull request with your changes
-4. Automated release via release-please upon merge
+2. Run `make actionlint` for workflow changes; use `make act-lint` and `make act-test` for relevant act-test changes
+3. Follow the [act testing guide](tests/act/CLAUDE.md) when workflow or action behavior needs automated coverage
+4. Submit a pull request with your changes
+5. Automated release via release-please upon merge
 
 ### Release Process
 

@@ -43,6 +43,26 @@ on:
         type: boolean
         required: false
         default: true
+      node-setup-caching:
+        description: Defines if Node.js dependency caching is enabled during setup
+        type: boolean
+        required: false
+        default: true
+      go-tooling-caching:
+        description: Defines if the Go tooling (mage, golangci-lint) executable cache is enabled
+        type: boolean
+        required: false
+        default: true
+      trufflehog-caching:
+        description: Defines if the Trufflehog binary cache is enabled
+        type: boolean
+        required: false
+        default: true
+      playwright-caching:
+        description: Defines if the Playwright browsers cache is enabled
+        type: boolean
+        required: false
+        default: true
 
       # Build options.
       plugin-directory:
@@ -69,6 +89,44 @@ on:
         type: string
         required: false
         default: ""
+      test-and-build-runs-on:
+        description: |
+          Runner label for the `test-and-build` job. Defaults to "ubuntu-x64-large".
+          Flexible labels such as "ubuntu-x64-large-plus" can take a runner from any matching pool
+          and reduce queueing.
+        type: string
+        required: false
+        default: ubuntu-x64-large
+      run-frontend-lint:
+        description: |
+          Whether to run the frontend `lint` script. Set to false when the caller lints in a job of its own.
+        type: boolean
+        required: false
+        default: true
+      run-frontend-typecheck:
+        description: |
+          Whether to run the frontend `typecheck` script. Set to false when the caller typechecks in a job of its own.
+        type: boolean
+        required: false
+        default: true
+      run-frontend-tests:
+        description: |
+          Whether to run the frontend `test:ci` script. Set to false when the caller runs the frontend tests in a job of its own.
+        type: boolean
+        required: false
+        default: true
+      run-backend-lint:
+        description: |
+          Whether to run `golangci-lint` on the backend. Set to false when the caller lints in a job of its own.
+        type: boolean
+        required: false
+        default: true
+      run-backend-tests:
+        description: |
+          Whether to run the backend Mage tests. Set to false when the caller runs the backend tests in a job of its own.
+        type: boolean
+        required: false
+        default: true
       backend-build-target:
         description: Custom mage target to use for building the backend. Defaults to "buildAll". Useful for building for custom architectures not supported in the SDK yet, such as s390x or Windows ARM64.
         type: string
@@ -112,6 +170,17 @@ on:
           If not specified, no authentication will be done.
         type: string
         required: false
+      run-playwright-with-enterprise-nightly-registry:
+        description: |
+          Optional registry path to pull the grafana-enterprise:nightly image from instead of Docker Hub
+          (e.g.: us-docker.pkg.dev/grafanalabs-dev/docker-grafana-enterprise-dev).
+          Only applies to the grafana-enterprise:nightly image, so run-playwright-with-grafana-image must be grafana-enterprise.
+          Other images are still pulled from Docker Hub. Can only be used from private or internal repositories.
+          Requires the plugin's docker-compose setup to read the GRAFANA_REPOSITORY variable (see create-plugin update).
+          The workflow authenticates to the registry host automatically.
+          If not specified, all images are pulled from Docker Hub.
+        type: string
+        required: false
       # https://github.com/grafana/plugin-actions/blob/main/e2e-version/action.yml
       run-playwright-with-grafana-dependency:
         description: |
@@ -130,16 +199,24 @@ on:
         type: boolean
         required: false
         default: false
+      run-playwright-with-grafana-image:
+        description: "The Grafana image to run Playwright E2E tests against: grafana (open source) or grafana-enterprise"
+        type: string
+        required: false
+        default: grafana
       run-playwright-with-version-resolver-type:
         description: Define which version resolver type to use for Playwright E2E tests.
         type: string
         required: false
         default: plugin-grafana-dependency
+      run-playwright-with-limit:
+        description: The maximum number of Grafana versions to resolve for Playwright E2E tests. 0 means no limit.
+        type: string
+        required: false
+        default: "6"
       upload-playwright-artifacts:
         description: |
-          If true, upload the Playwright reports as GitHub artifacts. On trusted runs and on
-          scheduled runs, also publish them to Google Cloud Storage and link them from the job
-          summary. Published reports are readable by all Grafana employees for 30 days.
+          If true, the Playwright E2E artifacts will be uploaded to GitHub.
           Default is false.
           IMPORTANT: Make sure there are no unmasked secrets in the E2E tests before turning this on.
         required: false
@@ -201,13 +278,6 @@ on:
         type: string
         required: false
         default: ""
-      playwright-pr-comment-summary:
-        description: |
-          Whether to post a PR comment with Playwright test results and report links.
-          Only takes effect when upload-playwright-artifacts is true.
-        type: boolean
-        required: false
-        default: true
 
       # Trufflehog
       run-trufflehog:
@@ -289,6 +359,17 @@ on:
         type: string
         required: false
         default: "grafana"
+      private-artifacts:
+        description: |
+          If true, upload the plugin ZIPs to the private GCS bucket `integration-artifacts-private`
+          instead of the public `integration-artifacts` bucket. Use it for security releases.
+          The `gcs-*` outputs keep the `https://storage.googleapis.com/<bucket>/...` format, but those URLs
+          cannot be downloaded anonymously. Workflows of the `grafana` GitHub organization can download them
+          with GitHub OIDC (`id-token: write`): `grafana/shared-workflows/actions/login-to-gcs` with
+          `use_wif_auth: true`, then `gcloud storage cp gs://<bucket>/<path> .`.
+        type: boolean
+        required: false
+        default: false
 
       # Options for testing the workflow itself.
       testing:
@@ -375,16 +456,16 @@ concurrency:
 permissions:
   contents: read
   id-token: write
-  pull-requests: write
 
 env:
   # Default versions for tooling
   DEFAULT_NODE_VERSION: "24"
-  DEFAULT_GO_VERSION: "1.26.8"
-  DEFAULT_GOLANGCI_LINT_VERSION: "2.13.2"
-  DEFAULT_TRUFFLEHOG_VERSION: "3.97.5"
+  DEFAULT_GO_VERSION: "1.27.3"
+  DEFAULT_GOLANGCI_LINT_VERSION: "2.15.0"
+  DEFAULT_TRUFFLEHOG_VERSION: "3.100.1"
   DEFAULT_MAGE_VERSION: "1.17.2"
-  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.41.0"
+  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.57.1"
+  DEFAULT_PLUGIN_DOCS_CLI_VERSION: "1.0.0"
 
   # Default plugin-validator configuration, used when no configuration is provided by the caller.
   # Disables some analyzers that are not relevant for Grafana Labs plugins.
@@ -399,22 +480,20 @@ env:
         enabled: false
       org:
         enabled: false
-      sponsorshiplink:
-        enabled: false
 
-  GCS_ARTIFACTS_BUCKET: integration-artifacts
+  GCS_ARTIFACTS_BUCKET: ${{ inputs.private-artifacts && 'integration-artifacts-private' || 'integration-artifacts' }}
   VAULT_INSTANCE: ops
 
 jobs:
   check-for-release-channel:
     name: Check for release channel
-    uses: grafana/plugin-ci-workflows/.github/workflows/check-release-channel.yml@main
+    uses: grafana/plugin-ci-workflows/.github/workflows/check-release-channel.yml@ci-cd-workflows/v13.0.0
     with:
       DO-NOT-USE-allow-pinned-commit-hashes: ${{ inputs.DO-NOT-USE-allow-pinned-commit-hashes }}
 
   test-and-build:
     name: Test and build plugin
-    runs-on: ubuntu-x64-large
+    runs-on: ${{ inputs.test-and-build-runs-on }}
 
     needs:
       # Not strictly necessary, but makes sure we fail fast if the workflow is misconfigured
@@ -449,7 +528,15 @@ jobs:
               'grafana-plugins-platform-bot[bot]',
               // Creates releases via release-please in datasource repos, so it is the
               // actor of their release-event publish runs, which sign the plugin
-              'grafana-oss-big-tent[bot]'
+              'grafana-oss-big-tent[bot]',
+              // Pushes merge queue merges, so it is the actor of push runs on the merged branch
+              'github-merge-queue[bot]',
+              // Opens generated API type sync PRs, so it is the actor of their
+              // pull_request runs, which need Playwright secrets
+              'databases-frontend-ci-bot[bot]',
+              // Merges approved Renovate PRs, so it is the actor of push runs on the
+              // merged branch, which sign the plugin
+              'renovate-auto-merger[bot]'
             ].map((s) => s.toLowerCase());
 
             const isPR = context.eventName === 'pull_request';
@@ -457,10 +544,12 @@ jobs:
             const isTrustedBot = trustedBots.includes(context.actor?.toLowerCase());
             const isForkPR = isPR && context.payload.pull_request.head.repo.full_name !== context.payload.repository.full_name;
             const isTesting = process.env['INPUT_TESTING'] === 'true';
+            // Merge queue branches hold pull request code, including fork code, that has not merged yet
+            const isMergeQueueRef = context.ref.startsWith('refs/heads/gh-readonly-queue/');
 
             // Events that are considered trusted because can be run by a trusted user (unless it's a bot)
             const isTrustedEvent = ['push', 'workflow_dispatch', 'release'].includes(context.eventName);
-            const isTrusted = (isTrustedEvent || (isPR && !isForkPR)) && !isTesting && (!isBot || isTrustedBot);
+            const isTrusted = (isTrustedEvent || (isPR && !isForkPR)) && !isMergeQueueRef && !isTesting && (!isBot || isTrustedBot);
 
             const o = { isTrusted, isForkPR };
             console.log(JSON.stringify(o));
@@ -518,7 +607,7 @@ jobs:
 
       - name: Setup
         id: setup
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/setup@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/setup@ci-cd-workflows/v13.0.0
         with:
           plugin-directory: ${{ inputs.plugin-directory }}
           node-version: ${{ fromJson(steps.tooling-versions.outputs.result).nodeVersion }}
@@ -526,6 +615,8 @@ jobs:
           go-version: ${{ fromJson(steps.tooling-versions.outputs.result).goVersion }}
           go-version-file: ${{ fromJson(steps.tooling-versions.outputs.result).goVersionFile }}
           go-setup-caching: ${{ inputs.go-setup-caching }}
+          node-setup-caching: ${{ inputs.node-setup-caching }}
+          go-tooling-caching: ${{ inputs.go-tooling-caching }}
           golangci-lint-version: ${{ inputs.golangci-lint-version || env.DEFAULT_GOLANGCI_LINT_VERSION }}
           mage-version: ${{ inputs.mage-version || env.DEFAULT_MAGE_VERSION }}
 
@@ -558,7 +649,7 @@ jobs:
       - name: Spellcheck
         run: |
           if [ -f "./cspell.config.json" ]; then
-            npx --yes cspell@6.13.3 -c cspell.config.json "**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}"
+            npx --yes cspell@10.6.0 -c cspell.config.json "**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}"
           else
             echo "❌ Spellcheck is not configured."
           fi
@@ -588,25 +679,51 @@ jobs:
 
       - name: Test and build frontend
         id: frontend
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/frontend@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/frontend@ci-cd-workflows/v13.0.0
         with:
           plugin-directory: ${{ inputs.plugin-directory }}
           secrets: ${{ (fromJson(steps.workflow-context.outputs.result).isTrusted && inputs.frontend-secrets != '') && inputs.frontend-secrets || '' }}
           npm-registry-auth: ${{ inputs.npm-registry-auth }}
+          run-lint: ${{ inputs.run-frontend-lint }}
+          run-typecheck: ${{ inputs.run-frontend-typecheck }}
+          run-tests: ${{ inputs.run-frontend-tests }}
 
       - name: Test and build backend
         id: backend
         if: ${{ steps.check-for-backend.outputs.has-backend == 'true' }}
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/backend@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/backend@ci-cd-workflows/v13.0.0
         with:
           github-token: ${{ steps.generate-github-token.outputs.token || '' }}
           plugin-directory: ${{ inputs.plugin-directory }}
           secrets: ${{ (fromJson(steps.workflow-context.outputs.result).isTrusted && inputs.backend-secrets != '') && inputs.backend-secrets || '' }}
           build-target: ${{ inputs.backend-build-target }}
+          run-lint: ${{ inputs.run-backend-lint }}
+          run-tests: ${{ inputs.run-backend-tests }}
+
+      # Multi-page docs for the plugin catalog (not the website docs in docs/sources). Built before packaging so the signature covers them.
+      - name: Validate and build catalog docs
+        id: catalog-docs
+        run: |
+          DOCS_PATH=$(jq -r '.docsPath // empty' src/plugin.json)
+          if [ -z "${DOCS_PATH}" ]; then
+            echo "docsPath not set in src/plugin.json, skipping catalog docs"
+            exit 0
+          fi
+
+          printf '::act-debug::msg="%s" docsPath=%s\n' "Building catalog docs" "${DOCS_PATH}"
+          npx --yes "@grafana/plugin-docs-cli@${PLUGIN_DOCS_CLI_VERSION}" build
+          npx --yes "@grafana/plugin-docs-cli@${PLUGIN_DOCS_CLI_VERSION}" validate --dist
+        env:
+          PLUGIN_DOCS_CLI_VERSION: ${{ env.DEFAULT_PLUGIN_DOCS_CLI_VERSION }}
+          # the docs CLI has no lockfile, so harden its dependency install regardless of the plugin's .npmrc
+          npm_config_ignore_scripts: "true"
+          npm_config_min_release_age: "3"
+        working-directory: ${{ inputs.plugin-directory }}
+        shell: bash
 
       - name: Package universal ZIP
         id: universal-zip
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/package@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/package@ci-cd-workflows/v13.0.0
         with:
           universal: "true"
           dist-folder: ${{ inputs.plugin-directory }}/dist
@@ -617,7 +734,7 @@ jobs:
 
       - name: Package os/arch ZIPs
         id: os-arch-zips
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/package@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/package@ci-cd-workflows/v13.0.0
         with:
           universal: "false"
           dist-folder: ${{ inputs.plugin-directory }}/dist
@@ -627,10 +744,12 @@ jobs:
           signature-type: ${{ inputs.signature-type }}
 
       - name: Trufflehog secrets scanning
+        id: trufflehog
         if: ${{ inputs.run-trufflehog == true }}
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/trufflehog@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/trufflehog@ci-cd-workflows/v13.0.0
         with:
           trufflehog-version: ${{ inputs.trufflehog-version || env.DEFAULT_TRUFFLEHOG_VERSION }}
+          cache: ${{ inputs.trufflehog-caching }}
           folder: ${{ inputs.plugin-directory }}/dist-artifacts
           include-detectors: ${{ inputs.trufflehog-include-detectors }}
           exclude-detectors: ${{ inputs.trufflehog-exclude-detectors }}
@@ -777,13 +896,13 @@ jobs:
         shell: bash
 
       - name: Test docs
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/docs/test@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/docs/test@ci-cd-workflows/v13.0.0
         with:
           docs-source-directory: ${{ inputs.docs-source-directory }}
 
   playwright:
     name: Playwright E2E tests
-    uses: grafana/plugin-ci-workflows/.github/workflows/playwright.yml@main
+    uses: grafana/plugin-ci-workflows/.github/workflows/playwright.yml@ci-cd-workflows/v13.0.0
     if: ${{ inputs.run-playwright == true }}
     needs:
       - test-and-build
@@ -791,10 +910,13 @@ jobs:
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
+      enterprise-nightly-registry: ${{ inputs.run-playwright-with-enterprise-nightly-registry }}
       plugin-directory: ${{ inputs.plugin-directory }}
       grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image || inputs.run-playwright-with-skip-grafana-dev-image }}
+      grafana-image: ${{ inputs.run-playwright-with-grafana-image }}
       version-resolver-type: ${{ inputs.run-playwright-with-version-resolver-type }}
+      limit: ${{ inputs.run-playwright-with-limit }}
       upload-artifacts: ${{ inputs.upload-playwright-artifacts }}
       docker-compose-file: ${{ inputs.playwright-docker-compose-file }}
       playwright-config: ${{ inputs.playwright-config }}
@@ -807,15 +929,12 @@ jobs:
       node-version: ${{ inputs.node-version }}
       npm-registry-auth: ${{ inputs.npm-registry-auth }}
       playwright-browsers: ${{ inputs.playwright-browsers }}
-      pr-comment-summary: ${{ inputs.playwright-pr-comment-summary }}
-      # Same trust rule as signing and the GCS upload in this workflow. isTrusted leaves out
-      # scheduled runs, so allow those separately: nightly failures are where a report helps
-      # most. A scheduled run executes the default branch, which is trusted code.
-      publish-reports: ${{ fromJson(needs.test-and-build.outputs.workflow-context).isTrusted || (github.event_name == 'schedule' && !inputs.testing) }}
+      node-setup-caching: ${{ inputs.node-setup-caching }}
+      playwright-caching: ${{ inputs.playwright-caching }}
 
   playwright-docker:
     name: Plugins - Dockerized Playwright E2E tests
-    uses: grafana/plugin-ci-workflows/.github/workflows/playwright-docker.yml@main
+    uses: grafana/plugin-ci-workflows/.github/workflows/playwright-docker.yml@ci-cd-workflows/v13.0.0
     if: ${{ inputs.run-playwright-docker == true }}
     needs:
       - test-and-build
@@ -823,10 +942,13 @@ jobs:
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
+      enterprise-nightly-registry: ${{ inputs.run-playwright-with-enterprise-nightly-registry }}
       plugin-directory: ${{ inputs.plugin-directory }}
       grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image || inputs.run-playwright-with-skip-grafana-dev-image }}
+      grafana-image: ${{ inputs.run-playwright-with-grafana-image }}
       version-resolver-type: ${{ inputs.run-playwright-with-version-resolver-type }}
+      limit: ${{ inputs.run-playwright-with-limit }}
       upload-artifacts: ${{ inputs.upload-playwright-artifacts }}
       grafana-compose-file: ${{ inputs.playwright-docker-compose-file }}
       report-path: ${{ inputs.playwright-report-path }}
@@ -868,7 +990,7 @@ jobs:
       - name: Download GitHub artifact
         id: download-dist-artifacts
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
           path: /tmp/${{ inputs.dist-artifacts-prefix }}dist-artifacts
@@ -911,6 +1033,8 @@ jobs:
           destination: ${{ env.gcs_artifacts_path_latest }}
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Upload GCS artifacts (commit)
         id: gcs-upload-commit
@@ -920,6 +1044,8 @@ jobs:
           destination: ${{ env.gcs_artifacts_path_commit }}
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Define outputs
         id: outputs

@@ -20,6 +20,10 @@ on:
       gar-registry:
         type: string
         required: false
+      enterprise-nightly-registry:
+        description: Registry path to pull the grafana-enterprise:nightly image from instead of Docker Hub
+        type: string
+        required: false
       plugin-directory:
         description: Directory of the plugin, if not in the root of the repository.
         type: string
@@ -36,6 +40,11 @@ on:
         required: false
         type: boolean
         description: "Deprecated: use skip-grafana-nightly-image instead"
+      grafana-image:
+        required: false
+        type: string
+        default: grafana
+        description: "The Grafana image to test against: grafana (open source) or grafana-enterprise"
       version-resolver-type:
         required: false
         type: string
@@ -43,6 +52,11 @@ on:
       grafana-dependency:
         required: false
         type: string
+      limit:
+        required: false
+        type: string
+        default: "6"
+        description: The maximum number of Grafana versions to resolve. 0 means no limit.
       upload-artifacts:
         required: false
         type: boolean
@@ -85,15 +99,18 @@ jobs:
 
       - name: Resolve Grafana E2E versions
         id: resolve-versions
-        uses: grafana/plugin-actions/e2e-version@64ea9946103fc0a569c53cf53d27f568af2a44ce # e2e-version/v3.1.0
+        uses: grafana/plugin-actions/e2e-version@7c06940961370f55d9bb0e6164aed92f22d9f3b7 # e2e-version/v4.0.0
         with:
           skip-grafana-nightly-image: ${{ inputs.skip-grafana-nightly-image || inputs.skip-grafana-dev-image }}
+          grafana-image: ${{ inputs.grafana-image }}
           version-resolver-type: ${{ inputs.version-resolver-type }}
           grafana-dependency: ${{ inputs.grafana-dependency }}
           plugin-directory: ${{ inputs.plugin-directory }}
+          limit: ${{ inputs.limit }}
 
   playwright-tests:
-    needs: resolve-versions
+    needs:
+      - resolve-versions
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -101,6 +118,9 @@ jobs:
         GRAFANA_IMAGE: ${{fromJson(needs.resolve-versions.outputs.matrix)}}
     name: e2e ${{ matrix.GRAFANA_IMAGE.name }}@${{ matrix.GRAFANA_IMAGE.VERSION }}
     runs-on: ubuntu-x64-large
+    env:
+      GRAFANA_IMAGE: ${{ matrix.GRAFANA_IMAGE.name }}
+      GRAFANA_VERSION: ${{ matrix.GRAFANA_IMAGE.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -109,7 +129,7 @@ jobs:
       - name: Download GitHub artifact
         id: download-dist-artifacts
         continue-on-error: true
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist-artifacts
           path: /tmp/dist-artifacts
@@ -154,21 +174,109 @@ jobs:
       # Log in to GAR to allow pulling private Docker images in the docker-compose setup if needed
       - name: Log in to GAR
         if: inputs.gar-registry!= ''
-        uses: grafana/shared-workflows/actions/login-to-gar@1f541877ceb22c7be7667d8a8df04984aeac9f9d # login-to-gar/v1.0.3
+        uses: grafana/shared-workflows/actions/login-to-gar@afad5c7621e788905e6417f05b492972685ab1eb # login-to-gar/v1.0.4
         with:
           registry: ${{ inputs.gar-registry}}
+
+      # The grafana-enterprise nightly image is only published to a private registry, so the repository is
+      # overridden for that matrix entry only. Every other image keeps being pulled from Docker Hub.
+      - name: Resolve Grafana repository
+        id: grafana-repository
+        shell: bash
+        run: |
+          if [ -z "${ENTERPRISE_NIGHTLY_REGISTRY}" ]; then
+            exit 0
+          fi
+          if [ "${REPOSITORY_IS_PRIVATE}" != "true" ] && [ "${REPOSITORY_VISIBILITY}" != "private" ] && [ "${REPOSITORY_VISIBILITY}" != "internal" ]; then
+            echo "::error::run-playwright-with-enterprise-nightly-registry can only be used from private or internal repositories"
+            exit 1
+          fi
+          if [ "${GRAFANA_IMAGE_INPUT}" != "grafana-enterprise" ]; then
+            echo "::error::run-playwright-with-enterprise-nightly-registry only applies to the grafana-enterprise image. Set run-playwright-with-grafana-image to grafana-enterprise or remove the registry input."
+            exit 1
+          fi
+          if ! [[ "${ENTERPRISE_NIGHTLY_REGISTRY}" =~ ^[a-z0-9.-]+(:[0-9]+)?(/[a-z0-9._-]+)+$ ]]; then
+            echo "::error::run-playwright-with-enterprise-nightly-registry must be a registry path such as us-docker.pkg.dev/<project>/<repository>"
+            exit 1
+          fi
+          if [ "${IMAGE_NAME}" = "grafana-enterprise" ] && [ "${IMAGE_VERSION}" = "nightly" ]; then
+            echo "gar-host=${ENTERPRISE_NIGHTLY_REGISTRY%%/*}" >> "$GITHUB_OUTPUT"
+            echo "GRAFANA_REPOSITORY=${ENTERPRISE_NIGHTLY_REGISTRY}/${IMAGE_NAME}" >> "$GITHUB_ENV"
+          fi
+        env:
+          ENTERPRISE_NIGHTLY_REGISTRY: ${{ inputs.enterprise-nightly-registry }}
+          GRAFANA_IMAGE_INPUT: ${{ inputs.grafana-image }}
+          REPOSITORY_IS_PRIVATE: ${{ github.event.repository.private }}
+          REPOSITORY_VISIBILITY: ${{ github.event.repository.visibility }}
+          IMAGE_NAME: ${{ matrix.GRAFANA_IMAGE.NAME }}
+          IMAGE_VERSION: ${{ matrix.GRAFANA_IMAGE.VERSION }}
+
+      - name: Log in to enterprise nightly registry
+        if: steps.grafana-repository.outputs.gar-host != '' && steps.grafana-repository.outputs.gar-host != inputs.gar-registry
+        uses: grafana/shared-workflows/actions/login-to-gar@afad5c7621e788905e6417f05b492972685ab1eb # login-to-gar/v1.0.4
+        with:
+          registry: ${{ steps.grafana-repository.outputs.gar-host }}
+
+      # An older .config setup ignores GRAFANA_REPOSITORY and would silently test against the Docker Hub image
+      - name: Check docker-compose setup supports GRAFANA_REPOSITORY
+        if: steps.grafana-repository.outputs.gar-host != ''
+        shell: bash
+        run: |
+          config=$(GRAFANA_REPOSITORY=repository-override-probe docker compose ${DOCKER_COMPOSE_FILE:+-f "$DOCKER_COMPOSE_FILE"} config --format json)
+          dockerfiles=$(jq -r '.services[] | select(.build.args.grafana_repository == "repository-override-probe") | (.build.dockerfile // "Dockerfile") as $d | if ($d | startswith("/")) then $d else "\(.build.context)/\($d)" end' <<< "${config}")
+          if [ -z "${dockerfiles}" ]; then
+            echo "::error::The docker-compose setup does not pass GRAFANA_REPOSITORY to the Grafana build, so the enterprise nightly image would be pulled from Docker Hub. Update the plugin with 'npx @grafana/create-plugin@latest update' or remove run-playwright-with-enterprise-nightly-registry."
+            exit 1
+          fi
+          while IFS= read -r dockerfile; do
+            if ! grep -Eq '^FROM[[:space:]].*\$\{?grafana_repository' "${dockerfile}"; then
+              echo "::error::${dockerfile} does not use grafana_repository in its FROM line, so the enterprise nightly image would be pulled from Docker Hub. Update the plugin with 'npx @grafana/create-plugin@latest update' or remove run-playwright-with-enterprise-nightly-registry."
+              exit 1
+            fi
+          done <<< "${dockerfiles}"
+        env:
+          DOCKER_COMPOSE_FILE: ${{ inputs.grafana-compose-file }}
+
+      # Pulls and builds the Playwright service image while Grafana starts. Errors are ignored here
+      # because the "Run Playwright Tests" step builds whatever is still missing.
+      - name: Prepare Playwright image in the background
+        shell: bash
+        run: |
+          rm -f "${RUNNER_TEMP}/playwright-image.done"
+          (
+            trap '' HUP
+            docker compose --profile playwright ${DOCKER_COMPOSE_FILE:+-f "$DOCKER_COMPOSE_FILE"} pull --ignore-buildable --quiet playwright || true
+            docker compose --profile playwright ${DOCKER_COMPOSE_FILE:+-f "$DOCKER_COMPOSE_FILE"} build playwright || true
+            touch "${RUNNER_TEMP}/playwright-image.done"
+          ) < /dev/null > "${RUNNER_TEMP}/playwright-image.log" 2>&1 &
+        env:
+          DOCKER_COMPOSE_FILE: ${{ inputs.grafana-compose-file }}
 
       - name: Start Grafana
         # add the -f argument only if "inputs.grafana-compose-file" is defined
         run: |
-          GRAFANA_VERSION=${{ matrix.GRAFANA_IMAGE.VERSION }} GRAFANA_IMAGE=${{ matrix.GRAFANA_IMAGE.NAME }} docker compose ${DOCKER_COMPOSE_FILE:+-f "$DOCKER_COMPOSE_FILE"} up -d
+          docker compose ${DOCKER_COMPOSE_FILE:+-f "$DOCKER_COMPOSE_FILE"} up -d
         env:
           DOCKER_COMPOSE_FILE: ${{ inputs.grafana-compose-file }}
 
       - name: Wait for Grafana to start
-        uses: grafana/plugin-actions/wait-for-grafana@wait-for-grafana/v1.0.2
+        uses: grafana/plugin-actions/wait-for-grafana@wait-for-grafana/v1.0.5
         with:
           url: "${{ inputs.grafana-url }}"
+
+      - name: Wait for Playwright image
+        shell: bash
+        run: |
+          for _ in $(seq 1 600); do
+            [ -f "${RUNNER_TEMP}/playwright-image.done" ] && break
+            sleep 1
+          done
+          if [ ! -f "${RUNNER_TEMP}/playwright-image.done" ]; then
+            cat "${RUNNER_TEMP}/playwright-image.log" || true
+            echo "::error::Timed out waiting for background Playwright image preparation"
+            exit 1
+          fi
+          cat "${RUNNER_TEMP}/playwright-image.log" || true
 
       - name: Run Playwright Tests
         id: run-tests
@@ -187,12 +295,14 @@ jobs:
           retention-days: 30
 
   check-playwright-status:
-    needs: playwright-tests
+    needs:
+      - resolve-versions
+      - playwright-tests
     name: Check Playwright E2E matrix status
     runs-on: ubuntu-arm64-small
     if: always()
     steps:
       - name: Check matrix job status
-        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@main
+        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@ci-cd-workflows/v13.0.0
         with:
-          results: ${{ needs.playwright-tests.result }}
+          results: ${{ join(needs.*.result, ',') }}

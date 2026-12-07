@@ -101,7 +101,14 @@ type WorkflowInputs struct {
 	MageVersion         *string
 	TrufflehogVersion   *string
 
-	RunPlaywright *bool
+	NodeSetupCaching  *bool
+	GoSetupCaching    *bool
+	GoToolingCaching  *bool
+	TrufflehogCaching *bool
+	PlaywrightCaching *bool
+
+	RunPlaywright          *bool
+	RunPlaywrightWithLimit *string
 
 	RunPluginValidator     *bool
 	PluginValidatorConfig  *string
@@ -115,6 +122,7 @@ type WorkflowInputs struct {
 
 	DistArtifactsRetentionDays *int
 	DisableGCSUpload           *bool
+	PrivateArtifacts           *bool
 }
 
 // SetCIInputs sets the inputs for the CI workflow.
@@ -130,7 +138,14 @@ func SetCIInputs(dst *workflow.Job, inputs WorkflowInputs) {
 	workflow.SetJobInput(dst, "mage-version", inputs.MageVersion)
 	workflow.SetJobInput(dst, "trufflehog-version", inputs.TrufflehogVersion)
 
+	workflow.SetJobInput(dst, "node-setup-caching", inputs.NodeSetupCaching)
+	workflow.SetJobInput(dst, "go-setup-caching", inputs.GoSetupCaching)
+	workflow.SetJobInput(dst, "go-tooling-caching", inputs.GoToolingCaching)
+	workflow.SetJobInput(dst, "trufflehog-caching", inputs.TrufflehogCaching)
+	workflow.SetJobInput(dst, "playwright-caching", inputs.PlaywrightCaching)
+
 	workflow.SetJobInput(dst, "run-playwright", inputs.RunPlaywright)
+	workflow.SetJobInput(dst, "run-playwright-with-limit", inputs.RunPlaywrightWithLimit)
 
 	workflow.SetJobInput(dst, "run-plugin-validator", inputs.RunPluginValidator)
 	workflow.SetJobInput(dst, "plugin-validator-version", inputs.PluginValidatorVersion)
@@ -144,6 +159,7 @@ func SetCIInputs(dst *workflow.Job, inputs WorkflowInputs) {
 
 	workflow.SetJobInput(dst, "dist-artifacts-retention-days", inputs.DistArtifactsRetentionDays)
 	workflow.SetJobInput(dst, "disable-gcs-upload", inputs.DisableGCSUpload)
+	workflow.SetJobInput(dst, "private-artifacts", inputs.PrivateArtifacts)
 }
 
 // WithWorkflowInputs sets the inputs for the CI workflow.
@@ -218,6 +234,7 @@ func WithMockedPackagedDistArtifacts(t *testing.T, distFolder string, packagedFo
 		for _, id := range []string{
 			"setup",
 			"replace-plugin-version",
+			"catalog-docs",
 		} {
 			require.NoError(t, testAndBuild.RemoveStep(id))
 		}
