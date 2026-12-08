@@ -14,6 +14,8 @@ import (
 )
 
 func TestCD(t *testing.T) {
+	t.Parallel()
+
 	gitSha, err := getGitCommitSHA()
 	require.NoError(t, err)
 
@@ -401,6 +403,8 @@ func TestCD_PublishOmitsProvenanceAttestation(t *testing.T) {
 }
 
 func TestCD_GCSLatest(t *testing.T) {
+	t.Parallel()
+
 	// Tests that "latest" GCS release artifacts are only uploaded for release references,
 	// and can be forced via the upload-gcs-latest input.
 

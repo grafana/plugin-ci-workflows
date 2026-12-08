@@ -12,6 +12,8 @@ import (
 )
 
 func TestCD_Setup(t *testing.T) {
+	t.Parallel()
+
 	gitSha, err := getGitCommitSHA()
 	require.NoError(t, err)
 

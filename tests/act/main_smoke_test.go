@@ -19,6 +19,8 @@ type testAndBuildOutput struct {
 }
 
 func TestSmoke(t *testing.T) {
+	t.Parallel()
+
 	type cas struct {
 		folder string
 		exp    testAndBuildOutput

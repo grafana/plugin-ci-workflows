@@ -12,10 +12,14 @@ import (
 )
 
 func TestBackendBuildTarget(t *testing.T) {
+	t.Parallel()
+
 	baseInputs := ci.WorkflowInputs{
 		PluginDirectory:     workflow.Input(filepath.Join("tests", "simple-backend")),
 		DistArtifactsPrefix: workflow.Input("simple-backend-"),
 		RunPlaywright:       workflow.Input(false),
+		RunBackendLint:      workflow.Input(false),
+		RunBackendTests:     workflow.Input(false),
 	}
 
 	t.Run("custom target succeeds and is invoked", func(t *testing.T) {

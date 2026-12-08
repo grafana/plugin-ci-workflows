@@ -13,6 +13,8 @@ import (
 )
 
 func TestValidator(t *testing.T) {
+	t.Parallel()
+
 	// Get DEFAULT_PLUGIN_VALIDATOR_VERSION from ci.yml
 	ciWf, err := workflow.NewBaseWorkflowFromFile(filepath.Join(".github", "workflows", "ci.yml"))
 	require.NoError(t, err)

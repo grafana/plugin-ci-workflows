@@ -52,6 +52,8 @@ func readGoVersionFromGoMod(path string) (string, error) {
 }
 
 func TestToolingVersions(t *testing.T) {
+	t.Parallel()
+
 	type toolingVersionsOutput struct {
 		NodeVersion     string `json:"nodeVersion"`
 		GoVersion       string `json:"goVersion"`
