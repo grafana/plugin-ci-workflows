@@ -40,7 +40,6 @@ runs:
       with:
         token: ${{ steps.prepare-pr.outputs.token }}
         path: ${{ steps.prepare-pr.outputs.dir }}
-        base: master
         branch: plugins-docs/${{ inputs.id }}-v${{ inputs.version }}
         delete-branch: true
         sign-commits: true
