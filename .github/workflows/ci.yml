@@ -464,7 +464,7 @@ env:
   DEFAULT_GOLANGCI_LINT_VERSION: "2.15.0"
   DEFAULT_TRUFFLEHOG_VERSION: "3.100.1"
   DEFAULT_MAGE_VERSION: "1.17.2"
-  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.57.1"
+  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.57.2"
   DEFAULT_PLUGIN_DOCS_CLI_VERSION: "1.0.0"
 
   # Default plugin-validator configuration, used when no configuration is provided by the caller.
@@ -632,7 +632,7 @@ jobs:
       - name: Get secrets from Vault
         id: get-secrets
         if: ${{ fromJson(steps.workflow-context.outputs.result).isTrusted }}
-        uses: grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3 # get-vault-secrets/v2.1
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           vault_instance: ${{ env.VAULT_INSTANCE }}
           common_secrets: |

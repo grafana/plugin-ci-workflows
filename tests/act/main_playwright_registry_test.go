@@ -2,12 +2,11 @@ package main
 
 import (
 	"maps"
-	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/grafana/plugin-ci-workflows/tests/act/internal/act"
 	"github.com/grafana/plugin-ci-workflows/tests/act/internal/workflow"
 	"github.com/stretchr/testify/require"
 )
@@ -16,31 +15,61 @@ const enterpriseNightlyRegistry = "us-docker.pkg.dev/grafanalabs-dev/docker-graf
 
 var playwrightRegistryWorkflows = []string{"playwright.yml", "playwright-docker.yml"}
 
-func playwrightStep(t *testing.T, file, name string) *workflow.Step {
+// playwrightRegistryStep returns a copy of the step with the given id from the playwright-tests job of the given
+// workflow file. Its env is replaced with the given values and its condition is removed, so the real script
+// runs on its own inside act.
+func playwrightRegistryStep(t *testing.T, file, id string, env map[string]string) workflow.Step {
 	t.Helper()
 
 	wf, err := workflow.NewBaseWorkflowFromFile(filepath.Join(".github", "workflows", file))
 	require.NoError(t, err)
-	for _, step := range wf.Jobs["playwright-tests"].Steps {
-		if step.Name == name {
-			return &step
-		}
-	}
-	require.FailNowf(t, "step not found", "%s has no step %q", file, name)
-	return nil
+	step := wf.Jobs["playwright-tests"].GetStep(id)
+	require.NotNil(t, step, "%s has no step with id %q", file, id)
+
+	s := *step
+	s.If = ""
+	s.WorkingDirectory = ""
+	s.Env = env
+	return s
 }
 
-func runBash(t *testing.T, script, dir string, env map[string]string) (string, error) {
+// runPlaywrightRegistrySteps runs the given steps in a single act job called "test".
+func runPlaywrightRegistrySteps(t *testing.T, steps ...workflow.Step) *act.RunResult {
 	t.Helper()
 
-	cmd := exec.Command("bash", "-e", "-c", script)
-	cmd.Dir = dir
-	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + os.Getenv("HOME")}
-	for k, v := range env {
-		cmd.Env = append(cmd.Env, k+"="+v)
+	runner, err := act.NewRunner(t)
+	require.NoError(t, err)
+
+	wf := workflow.NewTestingWorkflow("playwright-registry", workflow.BaseWorkflow{
+		Name: "Playwright registry test",
+		On: workflow.On{
+			Push: workflow.OnPush{
+				Branches: []string{"main"},
+			},
+		},
+		Jobs: map[string]*workflow.Job{
+			"test": {
+				RunsOn: "ubuntu-arm64-small",
+				Steps:  steps,
+			},
+		},
+	})
+	wf.AddUUIDToAllJobsRecursive()
+
+	r, err := runner.Run(wf, act.NewPushEventPayload("main"))
+	require.NoError(t, err)
+	return r
+}
+
+func requireErrorAnnotation(t *testing.T, r *act.RunResult, message string) {
+	t.Helper()
+
+	for _, a := range r.Annotations {
+		if a.Level == act.AnnotationLevelError && strings.Contains(a.Message, message) {
+			return
+		}
 	}
-	out, err := cmd.CombinedOutput()
-	return string(out), err
+	require.Failf(t, "error annotation not found", "want an error containing %q, got %+v", message, r.Annotations)
 }
 
 func TestPlaywrightEnterpriseNightlyResolveStep(t *testing.T) {
@@ -62,11 +91,11 @@ func TestPlaywrightEnterpriseNightlyResolveStep(t *testing.T) {
 	}
 
 	for _, tc := range []struct {
-		name         string
-		env          map[string]string
-		expectErr    string
-		expectOutput string
-		expectEnv    string
+		name          string
+		env           map[string]string
+		expectErr     string
+		expectGARHost string
+		expectRepo    string
 	}{
 		{
 			name: "registry not set does nothing",
@@ -83,10 +112,10 @@ func TestPlaywrightEnterpriseNightlyResolveStep(t *testing.T) {
 			expectErr: "private or internal repositories",
 		},
 		{
-			name:         "internal repository reported through visibility is accepted",
-			env:          merge(registry, nightly, map[string]string{"REPOSITORY_IS_PRIVATE": "", "REPOSITORY_VISIBILITY": "internal"}),
-			expectOutput: "gar-host=us-docker.pkg.dev",
-			expectEnv:    "GRAFANA_REPOSITORY=" + enterpriseNightlyRegistry + "/grafana-enterprise",
+			name:          "internal repository reported through visibility is accepted",
+			env:           merge(registry, nightly, map[string]string{"REPOSITORY_IS_PRIVATE": "", "REPOSITORY_VISIBILITY": "internal"}),
+			expectGARHost: "us-docker.pkg.dev",
+			expectRepo:    enterpriseNightlyRegistry + "/grafana-enterprise",
 		},
 		{
 			name:      "oss image is rejected",
@@ -107,41 +136,43 @@ func TestPlaywrightEnterpriseNightlyResolveStep(t *testing.T) {
 			env:  merge(registry, private, map[string]string{"IMAGE_NAME": "grafana", "IMAGE_VERSION": "nightly"}),
 		},
 		{
-			name:         "enterprise nightly entry uses the registry",
-			env:          merge(registry, private, nightly),
-			expectOutput: "gar-host=us-docker.pkg.dev",
-			expectEnv:    "GRAFANA_REPOSITORY=" + enterpriseNightlyRegistry + "/grafana-enterprise",
+			name:          "enterprise nightly entry uses the registry",
+			env:           merge(registry, private, nightly),
+			expectGARHost: "us-docker.pkg.dev",
+			expectRepo:    enterpriseNightlyRegistry + "/grafana-enterprise",
 		},
 	} {
 		for _, file := range playwrightRegistryWorkflows {
 			t.Run(file+"/"+tc.name, func(t *testing.T) {
 				t.Parallel()
 
-				step := playwrightStep(t, file, "Resolve Grafana repository")
-				dir := t.TempDir()
-				outputFile := filepath.Join(dir, "output")
-				envFile := filepath.Join(dir, "env")
-				require.NoError(t, os.WriteFile(outputFile, nil, 0o600))
-				require.NoError(t, os.WriteFile(envFile, nil, 0o600))
-
-				out, err := runBash(t, step.Run, dir, merge(tc.env, map[string]string{
-					"GITHUB_OUTPUT": outputFile,
-					"GITHUB_ENV":    envFile,
-				}))
+				r := runPlaywrightRegistrySteps(t,
+					playwrightRegistryStep(t, file, "grafana-repository", tc.env),
+					// GITHUB_ENV is not part of the act results, so expose what the step wrote to it as an output
+					workflow.Step{
+						ID:    "report",
+						Name:  "Report GRAFANA_REPOSITORY",
+						Shell: "bash",
+						Run:   `echo "repository=${GRAFANA_REPOSITORY}" >> "$GITHUB_OUTPUT"`,
+					},
+				)
 
 				if tc.expectErr != "" {
-					require.Error(t, err)
-					require.Contains(t, out, tc.expectErr)
-				} else {
-					require.NoError(t, err, out)
+					require.False(t, r.Success, "the resolve step should fail")
+					requireErrorAnnotation(t, r, tc.expectErr)
+					garHost, _ := r.Outputs.Get("test", "grafana-repository", "gar-host")
+					require.Empty(t, garHost, "a rejected step should not set outputs")
+					return
 				}
+				require.True(t, r.Success, "the resolve step should succeed")
 
-				gotOutput, err := os.ReadFile(outputFile)
-				require.NoError(t, err)
-				gotEnv, err := os.ReadFile(envFile)
-				require.NoError(t, err)
-				require.Equal(t, tc.expectOutput, strings.TrimSpace(string(gotOutput)))
-				require.Equal(t, tc.expectEnv, strings.TrimSpace(string(gotEnv)))
+				garHost, ok := r.Outputs.Get("test", "grafana-repository", "gar-host")
+				if tc.expectGARHost != "" {
+					require.True(t, ok, "the gar-host output should be set")
+				}
+				require.Equal(t, tc.expectGARHost, garHost)
+				repository, _ := r.Outputs.Get("test", "report", "repository")
+				require.Equal(t, tc.expectRepo, repository)
 			})
 		}
 	}
@@ -150,14 +181,8 @@ func TestPlaywrightEnterpriseNightlyResolveStep(t *testing.T) {
 func TestPlaywrightEnterpriseNightlyComposeProbe(t *testing.T) {
 	t.Parallel()
 
-	if err := exec.Command("docker", "compose", "version").Run(); err != nil {
-		t.Skip("docker compose is not available")
-	}
-	if _, err := exec.LookPath("jq"); err != nil {
-		t.Skip("jq is not available")
-	}
-
-	const composeTemplate = `services:
+	const probeDir = "/tmp/compose-probe"
+	const compose = `services:
   grafana:
     build:
       context: .
@@ -194,19 +219,25 @@ func TestPlaywrightEnterpriseNightlyComposeProbe(t *testing.T) {
 			t.Run(file+"/"+tc.name, func(t *testing.T) {
 				t.Parallel()
 
-				step := playwrightStep(t, file, "Check docker-compose setup supports GRAFANA_REPOSITORY")
-				dir := t.TempDir()
-				compose := filepath.Join(dir, "docker-compose.yaml")
-				require.NoError(t, os.WriteFile(compose, []byte(strings.Replace(composeTemplate, "%s", tc.args, 1)), 0o600))
-				require.NoError(t, os.WriteFile(filepath.Join(dir, "Dockerfile"), []byte(tc.dockerfile), 0o600))
+				r := runPlaywrightRegistrySteps(t,
+					workflow.Step{
+						Name:  "Write the docker-compose setup",
+						Shell: "bash",
+						Run: "mkdir -p " + probeDir + "\n" +
+							"cat > " + probeDir + "/docker-compose.yaml <<'EOF'\n" + strings.Replace(compose, "%s", tc.args, 1) + "EOF\n" +
+							"cat > " + probeDir + "/Dockerfile <<'EOF'\n" + tc.dockerfile + "EOF\n",
+					},
+					playwrightRegistryStep(t, file, "grafana-repository-probe", map[string]string{
+						"DOCKER_COMPOSE_FILE": probeDir + "/docker-compose.yaml",
+					}),
+				)
 
-				out, err := runBash(t, step.Run, dir, map[string]string{"DOCKER_COMPOSE_FILE": compose})
 				if tc.expectErr != "" {
-					require.Error(t, err)
-					require.Contains(t, out, tc.expectErr)
+					require.False(t, r.Success, "the probe step should fail")
+					requireErrorAnnotation(t, r, tc.expectErr)
 					return
 				}
-				require.NoError(t, err, out)
+				require.True(t, r.Success, "the probe step should succeed")
 			})
 		}
 	}
