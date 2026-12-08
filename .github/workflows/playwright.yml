@@ -448,6 +448,7 @@ jobs:
 
       # An older .config setup ignores GRAFANA_REPOSITORY and would silently test against the Docker Hub image
       - name: Check docker-compose setup supports GRAFANA_REPOSITORY
+        id: grafana-repository-probe
         if: steps.grafana-repository.outputs.gar-host != ''
         shell: bash
         run: |
