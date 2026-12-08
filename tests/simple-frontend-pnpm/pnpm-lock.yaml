@@ -3583,8 +3583,8 @@ packages:
     resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
     engines: {node: '>=16 || 14 >=14.17'}
 
-  minimizer-webpack-plugin@5.14.1:
-    resolution: {integrity: sha512-qsfTb5Ao4nre9krFweqj8k5bVU7KxgsP4WkLO/ITTuiJkbitCzYBY+Aum5KTKRhY0wDr8VJ1RILsTCSUtPd1kQ==}
+  minimizer-webpack-plugin@5.15.0:
+    resolution: {integrity: sha512-Hq9fxhXGzaLlC9fbTlDhvUHrxEWIvIUjRI0CC1FZXQOgj1vgWjfcKLX1MJ6D1lCytfLKIAB+Hxd5Y0VInOn8Hw==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       '@minify-html/node': '*'
@@ -4599,8 +4599,8 @@ packages:
   tabbable@6.5.2:
     resolution: {integrity: sha512-XgdnB1nGU6KU4VgMnZPaZCx7M1hBrLyEiZYau2G2gq9UT0d7d4FUBlNX7vvPlm/B1vk1PjrzJBx9Lbv4fsqS9g==}
 
-  tapable@2.3.5:
-    resolution: {integrity: sha512-d3v8XoKcB6f2Ez2phHYI8ywkzkSoApnmrgnEkd9JWSZAaWpUI9xWYJFpe1Qorw+iUCnPGAXSZzCQXxmsMib8IA==}
+  tapable@2.3.6:
+    resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
 
   terser-webpack-plugin@5.6.1:
@@ -7732,7 +7732,7 @@ snapshots:
   enhanced-resolve@5.27.2:
     dependencies:
       graceful-fs: 4.2.12
-      tapable: 2.3.5
+      tapable: 2.3.6
 
   entities@6.0.1: {}
 
@@ -8130,7 +8130,7 @@ snapshots:
       node-abort-controller: 3.1.1
       schema-utils: 4.8.6(webpack@5.113.0)
       semver: 7.8.6
-      tapable: 2.3.5
+      tapable: 2.3.6
       typescript: 5.9.3
       webpack: 5.113.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack-cli@7.3.1)
 
@@ -9111,7 +9111,7 @@ snapshots:
     dependencies:
       brace-expansion: 2.1.8
 
-  minimizer-webpack-plugin@5.14.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack@5.113.0):
+  minimizer-webpack-plugin@5.15.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack@5.113.0):
     dependencies:
       jest-worker: 27.5.1
       schema-utils: 4.8.6(webpack@5.113.0)
@@ -10141,7 +10141,7 @@ snapshots:
 
   tabbable@6.5.2: {}
 
-  tapable@2.3.5: {}
+  tapable@2.3.6: {}
 
   terser-webpack-plugin@5.6.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack@5.113.0):
     dependencies:
@@ -10452,9 +10452,9 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.14.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack@5.113.0)
+      minimizer-webpack-plugin: 5.15.0(@swc/core@1.16.30(@swc/helpers@0.5.24))(postcss@8.5.34)(webpack@5.113.0)
       schema-utils: 4.8.6(webpack@5.113.0)
-      tapable: 2.3.5
+      tapable: 2.3.6
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     optionalDependencies:
