@@ -148,7 +148,7 @@ runs:
 
     - name: Get common secrets
       id: get-common-secrets
-      uses: grafana/shared-workflows/actions/get-vault-secrets@5d7e361bc7e0a183cde8afe9899fb7b596d2659b # v1.2.0
+      uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
       with:
         common_secrets: |
           HG_TOKEN=hg-ci:token
