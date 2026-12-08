@@ -1,5 +1,39 @@
 # Changelog
 
+## [13.0.1](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v13.0.0...ci-cd-workflows/v13.0.1) (2026-12-08)
+
+
+### 🐛 Bug Fixes
+
+* **deps:** update get-vault-secrets to v2.2.1 ([#1467](https://github.com/grafana/plugin-ci-workflows/issues/1467)) ([739baa5](https://github.com/grafana/plugin-ci-workflows/commit/739baa557720de7882a2781782cb463a1e716dd5))
+* **security/medium/tests/simple-backend:** update dependency glob to v14 [security] ([#1246](https://github.com/grafana/plugin-ci-workflows/issues/1246)) ([6f508ae](https://github.com/grafana/plugin-ci-workflows/commit/6f508aee482c24e0150fbfeab86a4055c0ca56fb))
+* **security/medium/tests/simple-frontend-pnpm:** update dependency glob to v14 [security] ([#1247](https://github.com/grafana/plugin-ci-workflows/issues/1247)) ([f5c1c25](https://github.com/grafana/plugin-ci-workflows/commit/f5c1c25689be5b87138c42ee460f91bdba1bcaeb))
+* **security/medium/tests/simple-frontend:** update dependency glob to v14 [security] ([#1249](https://github.com/grafana/plugin-ci-workflows/issues/1249)) ([d5393a3](https://github.com/grafana/plugin-ci-workflows/commit/d5393a3a8da762422d29af1b60bf3dc0ece0199b))
+
+
+### ✅ Tests
+
+* **ci:** run the playwright registry steps inside act ([#1448](https://github.com/grafana/plugin-ci-workflows/issues/1448)) ([e806668](https://github.com/grafana/plugin-ci-workflows/commit/e80666891004dd7a569d23dda014440003561f6b))
+
+
+### 🔧 Chores
+
+* **deps:** lock file maintenance ([#1450](https://github.com/grafana/plugin-ci-workflows/issues/1450)) ([76d5af4](https://github.com/grafana/plugin-ci-workflows/commit/76d5af4051037d8df3e0925bbd32a8346d08835c))
+* **deps:** lock file maintenance ([#1451](https://github.com/grafana/plugin-ci-workflows/issues/1451)) ([aa79757](https://github.com/grafana/plugin-ci-workflows/commit/aa79757912f5c80e303e464f3f563a6d2ee603fd))
+* **deps:** lock file maintenance ([#1457](https://github.com/grafana/plugin-ci-workflows/issues/1457)) ([f91ccca](https://github.com/grafana/plugin-ci-workflows/commit/f91cccaca0cc403bfc85703b3ed1d6ef5f98c65c))
+* **deps:** lock file maintenance ([#1458](https://github.com/grafana/plugin-ci-workflows/issues/1458)) ([dca479d](https://github.com/grafana/plugin-ci-workflows/commit/dca479d0117995dea27100d2140807b9c3275194))
+* **deps:** lock file maintenance ([#1462](https://github.com/grafana/plugin-ci-workflows/issues/1462)) ([0d2764a](https://github.com/grafana/plugin-ci-workflows/commit/0d2764a6e9fd5fe319a943e48a8ab442036ae4fe))
+* **deps:** update anthropics/claude-code-action action to v1.0.294 ([#1452](https://github.com/grafana/plugin-ci-workflows/issues/1452)) ([49934df](https://github.com/grafana/plugin-ci-workflows/commit/49934dfd808b336f7f07e21fc59168d6909131ce))
+* **deps:** update anthropics/claude-code-action action to v1.0.295 ([#1459](https://github.com/grafana/plugin-ci-workflows/issues/1459)) ([dd71f67](https://github.com/grafana/plugin-ci-workflows/commit/dd71f67c4dfb7bdc19067bcff640a33888481382))
+* **deps:** update dependency @playwright/test to v1.65.2 ([#1453](https://github.com/grafana/plugin-ci-workflows/issues/1453)) ([6761794](https://github.com/grafana/plugin-ci-workflows/commit/67617945edcfc99ec327a7233cf4ff810236ddd0))
+* **deps:** update dependency @swc/core to v1.16.30 ([#1460](https://github.com/grafana/plugin-ci-workflows/issues/1460)) ([e8fcd93](https://github.com/grafana/plugin-ci-workflows/commit/e8fcd9343b455361e7ef0b8c925f296aaaa2a14c))
+* **deps:** update dependency fork-ts-checker-webpack-plugin to v9.2.3 ([#1461](https://github.com/grafana/plugin-ci-workflows/issues/1461)) ([e7fead9](https://github.com/grafana/plugin-ci-workflows/commit/e7fead9df28481dd781186fa9513bb5e3aea671a))
+* **deps:** update dependency plugin-validator to v0.57.2 ([#1464](https://github.com/grafana/plugin-ci-workflows/issues/1464)) ([a8dbbfe](https://github.com/grafana/plugin-ci-workflows/commit/a8dbbfe3279d9a96f2cdcccf7841a207e7a453a7))
+* **deps:** update dependency prettier to v3.10.2 ([#1465](https://github.com/grafana/plugin-ci-workflows/issues/1465)) ([ded8ca3](https://github.com/grafana/plugin-ci-workflows/commit/ded8ca3c5dac9e17edea52595a53c5baaf0f4499))
+* **deps:** update eslint config ([#1466](https://github.com/grafana/plugin-ci-workflows/issues/1466)) ([9dd480b](https://github.com/grafana/plugin-ci-workflows/commit/9dd480b10ccb6bfeb3a5676ae3c08aae047e46b2))
+* **deps:** update grafana/plugin-actions/e2e-version action to v4.0.1 ([#1433](https://github.com/grafana/plugin-ci-workflows/issues/1433)) ([620097c](https://github.com/grafana/plugin-ci-workflows/commit/620097cd9223f4b2cc10790af877b6786d615f9f))
+* remove unused frontend-e2e-against-stack action ([#1454](https://github.com/grafana/plugin-ci-workflows/issues/1454)) ([8b336f6](https://github.com/grafana/plugin-ci-workflows/commit/8b336f69ff1668da85c8715aebd3a4eb53f38310))
+
 ## [13.0.0](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v12.1.1...ci-cd-workflows/v13.0.0) (2026-12-03)
 
 
