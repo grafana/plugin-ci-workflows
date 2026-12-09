@@ -29,7 +29,7 @@ jobs:
     steps:
       - name: Publish current run's reports
         id: publish
-        uses: grafana/plugin-ci-workflows/actions/internal/playwright-reports@main
+        uses: grafana/plugin-ci-workflows/actions/internal/playwright-reports@0ce3a183719fee95a71801378c29b20199a6b4cb
       - name: Report publication failure
         if: failure()
         run: echo 'Playwright report publication failed. See the publish step for details. Previously published links are still available.' >> "$GITHUB_STEP_SUMMARY"
