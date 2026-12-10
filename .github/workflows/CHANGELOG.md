@@ -1,5 +1,29 @@
 # Changelog
 
+## [13.0.2](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v13.0.1...ci-cd-workflows/v13.0.2) (2026-12-10)
+
+
+### 🐛 Bug Fixes
+
+* **cd:** use checked-out branch for docs publishing ([#1479](https://github.com/grafana/plugin-ci-workflows/issues/1479)) ([f2efc91](https://github.com/grafana/plugin-ci-workflows/commit/f2efc91ae8a4f51ba9df073682e97b4fbf9b0359))
+
+
+### 🔧 Chores
+
+* **deps:** lock file maintenance ([#1481](https://github.com/grafana/plugin-ci-workflows/issues/1481)) ([9c043ef](https://github.com/grafana/plugin-ci-workflows/commit/9c043ef08b9dac1ed103d8ea6c8648cf22dc1d6f))
+* **deps:** lock file maintenance ([#1487](https://github.com/grafana/plugin-ci-workflows/issues/1487)) ([219652f](https://github.com/grafana/plugin-ci-workflows/commit/219652f6ff886e5874c18491e311809e44ce9365))
+* **deps:** update actions/setup-node action to v7.2.0 ([#1474](https://github.com/grafana/plugin-ci-workflows/issues/1474)) ([e1cc458](https://github.com/grafana/plugin-ci-workflows/commit/e1cc4586ad91237f1162932b04e3b6ca4dae37c3))
+* **deps:** update anthropics/claude-code-action action to v1.0.296 ([#1482](https://github.com/grafana/plugin-ci-workflows/issues/1482)) ([e65c0c1](https://github.com/grafana/plugin-ci-workflows/commit/e65c0c1b79a6f1331e3253dcde3ca089940909ef))
+* **deps:** update dependency cspell to v10.7.0 ([#1475](https://github.com/grafana/plugin-ci-workflows/issues/1475)) ([0c2c0fd](https://github.com/grafana/plugin-ci-workflows/commit/0c2c0fde7d983ab006ccd38dab5c06b6ee28cf0f))
+* **deps:** update dependency fork-ts-checker-webpack-plugin to v9.2.4 ([#1485](https://github.com/grafana/plugin-ci-workflows/issues/1485)) ([2341150](https://github.com/grafana/plugin-ci-workflows/commit/2341150d7519a5cde43652e59d3193c33dbd6d8b))
+* **deps:** update dependency glob to v14.0.8 ([#1463](https://github.com/grafana/plugin-ci-workflows/issues/1463)) ([8a1b308](https://github.com/grafana/plugin-ci-workflows/commit/8a1b30817b3bf3277b8322a29b95c8a92732bf62))
+* **deps:** update dependency glob to v15.0.2 ([#1486](https://github.com/grafana/plugin-ci-workflows/issues/1486)) ([7a7998b](https://github.com/grafana/plugin-ci-workflows/commit/7a7998b93076f096e5dddd7a063a8c9a64e657e3))
+* **deps:** update eslint config ([#1488](https://github.com/grafana/plugin-ci-workflows/issues/1488)) ([381b28c](https://github.com/grafana/plugin-ci-workflows/commit/381b28cfd75aef63d5bed2c11c1edbbd0431012f))
+* **deps:** update module github.com/spf13/afero to v1.16.1 ([#1476](https://github.com/grafana/plugin-ci-workflows/issues/1476)) ([d7a0d64](https://github.com/grafana/plugin-ci-workflows/commit/d7a0d64b98ab38f609fc8505a271ae885fc7eb46))
+* **deps:** update pnpm to v12.26.0 ([#1477](https://github.com/grafana/plugin-ci-workflows/issues/1477)) ([a236786](https://github.com/grafana/plugin-ci-workflows/commit/a236786d57b2149a53d15e3f42f5ddfc02dd45ea))
+* **deps:** update pnpm to v12.27.0 ([#1483](https://github.com/grafana/plugin-ci-workflows/issues/1483)) ([06cb516](https://github.com/grafana/plugin-ci-workflows/commit/06cb5161044187bbc43c0280ac85cf3f4f8ca7eb))
+* **deps:** update step-security/harden-runner action to v2.24.0 ([#1484](https://github.com/grafana/plugin-ci-workflows/issues/1484)) ([8a73f49](https://github.com/grafana/plugin-ci-workflows/commit/8a73f4917d06e6ea5aca3b72b740d21188f8d09f))
+
 ## [13.0.1](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v13.0.0...ci-cd-workflows/v13.0.1) (2026-12-08)
 
 
