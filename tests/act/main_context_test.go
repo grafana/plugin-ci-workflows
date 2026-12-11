@@ -14,12 +14,15 @@ import (
 )
 
 func TestContext(t *testing.T) {
+	t.Parallel()
+
 	const (
 		testAndBuild    = "test-and-build"
 		workflowContext = "workflow-context"
 	)
 
 	t.Run("push", func(t *testing.T) {
+		t.Parallel()
 		for _, tc := range []struct {
 			actor        string
 			branch       string
@@ -86,6 +89,7 @@ func TestContext(t *testing.T) {
 	})
 
 	t.Run("pull_request", func(t *testing.T) {
+		t.Parallel()
 		// Test non-fork pull_request events
 		for _, tc := range []struct {
 			name         string
@@ -202,6 +206,7 @@ func TestContext(t *testing.T) {
 	})
 
 	t.Run("pull_request_target", func(t *testing.T) {
+		t.Parallel()
 		// pull_request_target events should never be trusted (not in trusted events list)
 		for _, tc := range []struct {
 			name         string
@@ -275,6 +280,7 @@ func TestContext(t *testing.T) {
 	})
 
 	t.Run("release", func(t *testing.T) {
+		t.Parallel()
 		// Release events are trusted (like push), so trust depends on actor + testing mode
 		for _, tc := range []struct {
 			name         string

@@ -59,10 +59,26 @@ jobs:
             actions/plugins/publish/**
 
   act-tests:
-    name: Act tests
+    name: Act tests (${{ matrix.name }})
     needs: detect-changes
     if: needs.detect-changes.outputs.relevant == 'true'
     runs-on: ubuntu-x64-xlarge-io
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: smoke
+            test_flag: -run
+            test_pattern: '^TestSmoke$'
+            packages: '.'
+          - name: ci-heavy
+            test_flag: -run
+            test_pattern: '^(TestValidator|TestGCS|TestPackage|TestToolingVersions|TestBackendBuildTarget)$'
+            packages: '.'
+          - name: other
+            test_flag: -skip
+            test_pattern: '^(TestSmoke|TestValidator|TestGCS|TestPackage|TestToolingVersions|TestBackendBuildTarget)$'
+            packages: './...'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,17 +117,19 @@ jobs:
 
       - name: Run act tests
         run: |
-          # ./... so the internal packages are covered too, they were never run before.
           # -p 1 keeps the package test binaries from running at the same time: the free
           # port bookkeeping in internal/act is per-process, so a unit test reserving
           # ports concurrently with a real act run could take one out from under it.
           go run gotest.tools/gotestsum@v1.13.0 \
             --junitfile "${RUNNER_TEMP}/act-tests.xml" \
             --format standard-verbose \
-            -- -timeout 1h -p 1 ./...
+            -- -timeout 1h -p 1 "${TEST_FLAG}" "${TEST_PATTERN}" "${PACKAGES}"
         working-directory: tests/act
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEST_FLAG: ${{ matrix.test_flag }}
+          TEST_PATTERN: ${{ matrix.test_pattern }}
+          PACKAGES: ${{ matrix.packages }}
 
       # Publish test results to the run summary: overall counts, plus a
       # detailed table and full failure messages for failed tests only.
