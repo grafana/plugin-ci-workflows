@@ -304,6 +304,6 @@ jobs:
     if: always()
     steps:
       - name: Check matrix job status
-        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@ci-cd-workflows/v13.0.2
+        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@plugins-version-bump-changelog/v2.0.1
         with:
           results: ${{ join(needs.*.result, ',') }}
