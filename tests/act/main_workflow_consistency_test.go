@@ -134,9 +134,10 @@ func TestCIUploadToGCSWaitsForEnabledPlaywrightJobs(t *testing.T) {
 }
 
 const (
-	distArtifactsName      = "${{ inputs.dist-artifacts-prefix }}dist-artifacts"
-	downloadArtifactAction = "actions/download-artifact@"
-	checkDistArtifactsID   = "check-dist-artifacts"
+	distArtifactsName        = "${{ inputs.dist-artifacts-prefix }}dist-artifacts"
+	downloadArtifactAction   = "actions/download-artifact@"
+	checkDistArtifactsID     = "check-dist-artifacts"
+	checkDistArtifactsAction = "grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main"
 )
 
 // isDistArtifactsDownload reports whether the step downloads the plugin's dist-artifacts GitHub artifact.
@@ -201,6 +202,7 @@ func TestDistArtifactsDownloadsAreChecked(t *testing.T) {
 				checked := false
 				for _, next := range job.Steps[i+1:] {
 					if next.ID == checkDistArtifactsID {
+						require.Equalf(t, checkDistArtifactsAction, next.Uses, "%s: job %q", fn, jobID)
 						checked = true
 						break
 					}
