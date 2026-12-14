@@ -20,7 +20,7 @@
     "@grafana/plugin-e2e": "4.1.1",
     "@grafana/tsconfig": "2.2.0",
     "@playwright/test": "1.65.2",
-    "@stylistic/eslint-plugin": "6.0.1",
+    "@stylistic/eslint-plugin": "6.1.0",
     "@swc/core": "1.16.30",
     "@swc/helpers": "0.5.24",
     "@swc/jest": "0.2.39",
@@ -36,12 +36,12 @@
     "css-loader": "7.1.5",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.9",
-    "eslint-plugin-jsdoc": "65.7.2",
+    "eslint-plugin-jsdoc": "65.7.3",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-webpack-plugin": "6.0.0",
-    "fork-ts-checker-webpack-plugin": "9.2.3",
-    "glob": "14.0.6",
+    "fork-ts-checker-webpack-plugin": "9.2.4",
+    "glob": "15.0.2",
     "identity-obj-proxy": "3.0.0",
     "imports-loader": "5.0.0",
     "jest": "30.5.2",
@@ -75,5 +75,5 @@
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
-  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
+  "packageManager": "pnpm@12.27.0+sha512.49a274cf0cd4b3674b4f03c089f686cd7437083d35f4393146f9262c1b3bb7cede18743b849b4d28c48b693952597e8f59da02115c53142b691e38e852088d05"
 }
