@@ -841,7 +841,11 @@ func copyDir(src, dst string) error {
 			return os.MkdirAll(dstPath, info.Mode())
 		}
 
-		// Copy file
+		// Prefer a hard link so per-runner action cache setup is near-instant on
+		// the same filesystem, falling back to a full copy when linking isn't possible.
+		if err := os.Link(path, dstPath); err == nil {
+			return nil
+		}
 		return copyFile(path, dstPath)
 	})
 }

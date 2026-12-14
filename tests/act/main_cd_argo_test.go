@@ -11,6 +11,8 @@ import (
 )
 
 func TestCD_Argo(t *testing.T) {
+	t.Parallel()
+
 	gitSha, err := getGitCommitSHA()
 	require.NoError(t, err)
 

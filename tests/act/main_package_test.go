@@ -14,6 +14,7 @@ import (
 
 // TestPackage tests the packaging step of the CI workflow.
 func TestPackage(t *testing.T) {
+	t.Parallel()
 
 	for _, tc := range []struct {
 		folder           string

@@ -80,9 +80,12 @@ func TestMain(m *testing.M) {
 func warmUpCaches(ciWf workflow.BaseWorkflow) error {
 	fmt.Println("warming up action and tool caches...")
 
-	// Extract all external actions from workflow files
+	// Extract external actions referenced by the workflows and actions under test.
+	// Scanning all of .github/workflows would also pull in repo-maintenance actions
+	// (e.g. claude-code-action, harden-runner, release-please) that act tests never run.
 	externalActions, err := act.ExtractExternalActions(
-		filepath.Join(".github", "workflows"),
+		filepath.Join(".github", "workflows", "ci.yml"),
+		filepath.Join(".github", "workflows", "cd.yml"),
 		"actions",
 	)
 	if err != nil {
