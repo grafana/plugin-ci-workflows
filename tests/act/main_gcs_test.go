@@ -13,6 +13,8 @@ import (
 )
 
 func TestGCS(t *testing.T) {
+	t.Parallel()
+
 	commitHash, err := getGitCommitSHA()
 	require.NoError(t, err)
 
