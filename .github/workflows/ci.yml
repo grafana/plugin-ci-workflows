@@ -170,6 +170,17 @@ on:
           If not specified, no authentication will be done.
         type: string
         required: false
+      run-playwright-with-enterprise-nightly-registry:
+        description: |
+          Optional registry path to pull the grafana-enterprise:nightly image from instead of Docker Hub
+          (e.g.: us-docker.pkg.dev/grafanalabs-dev/docker-grafana-enterprise-dev).
+          Only applies to the grafana-enterprise:nightly image, so run-playwright-with-grafana-image must be grafana-enterprise.
+          Other images are still pulled from Docker Hub. Can only be used from private or internal repositories.
+          Requires the plugin's docker-compose setup to read the GRAFANA_REPOSITORY variable (see create-plugin update).
+          The workflow authenticates to the registry host automatically.
+          If not specified, all images are pulled from Docker Hub.
+        type: string
+        required: false
       # https://github.com/grafana/plugin-actions/blob/main/e2e-version/action.yml
       run-playwright-with-grafana-dependency:
         description: |
@@ -188,6 +199,11 @@ on:
         type: boolean
         required: false
         default: false
+      run-playwright-with-grafana-image:
+        description: "The Grafana image to run Playwright E2E tests against: grafana (open source) or grafana-enterprise"
+        type: string
+        required: false
+        default: grafana
       run-playwright-with-version-resolver-type:
         description: Define which version resolver type to use for Playwright E2E tests.
         type: string
@@ -343,6 +359,17 @@ on:
         type: string
         required: false
         default: "grafana"
+      private-artifacts:
+        description: |
+          If true, upload the plugin ZIPs to the private GCS bucket `integration-artifacts-private`
+          instead of the public `integration-artifacts` bucket. Use it for security releases.
+          The `gcs-*` outputs keep the `https://storage.googleapis.com/<bucket>/...` format, but those URLs
+          cannot be downloaded anonymously. Workflows of the `grafana` GitHub organization can download them
+          with GitHub OIDC (`id-token: write`): `grafana/shared-workflows/actions/login-to-gcs` with
+          `use_wif_auth: true`, then `gcloud storage cp gs://<bucket>/<path> .`.
+        type: boolean
+        required: false
+        default: false
 
       # Options for testing the workflow itself.
       testing:
@@ -435,10 +462,10 @@ env:
   DEFAULT_NODE_VERSION: "24"
   DEFAULT_GO_VERSION: "1.27.3"
   DEFAULT_GOLANGCI_LINT_VERSION: "2.15.0"
-  DEFAULT_TRUFFLEHOG_VERSION: "3.99.8"
+  DEFAULT_TRUFFLEHOG_VERSION: "3.100.1"
   DEFAULT_MAGE_VERSION: "1.17.2"
-  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.41.0"
-  DEFAULT_PLUGIN_DOCS_CLI_VERSION: "0.14.1"
+  DEFAULT_PLUGIN_VALIDATOR_VERSION: "0.57.4"
+  DEFAULT_PLUGIN_DOCS_CLI_VERSION: "1.0.0"
 
   # Default plugin-validator configuration, used when no configuration is provided by the caller.
   # Disables some analyzers that are not relevant for Grafana Labs plugins.
@@ -453,10 +480,8 @@ env:
         enabled: false
       org:
         enabled: false
-      sponsorshiplink:
-        enabled: false
 
-  GCS_ARTIFACTS_BUCKET: integration-artifacts
+  GCS_ARTIFACTS_BUCKET: ${{ inputs.private-artifacts && 'integration-artifacts-private' || 'integration-artifacts' }}
   VAULT_INSTANCE: ops
 
 jobs:
@@ -607,7 +632,7 @@ jobs:
       - name: Get secrets from Vault
         id: get-secrets
         if: ${{ fromJson(steps.workflow-context.outputs.result).isTrusted }}
-        uses: grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3 # get-vault-secrets/v2.1
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           vault_instance: ${{ env.VAULT_INSTANCE }}
           common_secrets: |
@@ -624,7 +649,7 @@ jobs:
       - name: Spellcheck
         run: |
           if [ -f "./cspell.config.json" ]; then
-            npx --yes cspell@10.4.1 -c cspell.config.json "**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}"
+            npx --yes cspell@10.7.0 -c cspell.config.json "**/*.{ts,tsx,js,go,md,mdx,yml,yaml,json,scss,css}"
           else
             echo "❌ Spellcheck is not configured."
           fi
@@ -886,9 +911,11 @@ jobs:
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
+      enterprise-nightly-registry: ${{ inputs.run-playwright-with-enterprise-nightly-registry }}
       plugin-directory: ${{ inputs.plugin-directory }}
       grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image || inputs.run-playwright-with-skip-grafana-dev-image }}
+      grafana-image: ${{ inputs.run-playwright-with-grafana-image }}
       version-resolver-type: ${{ inputs.run-playwright-with-version-resolver-type }}
       limit: ${{ inputs.run-playwright-with-limit }}
       upload-artifacts: ${{ inputs.upload-playwright-artifacts }}
@@ -917,9 +944,11 @@ jobs:
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
+      enterprise-nightly-registry: ${{ inputs.run-playwright-with-enterprise-nightly-registry }}
       plugin-directory: ${{ inputs.plugin-directory }}
       grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image || inputs.run-playwright-with-skip-grafana-dev-image }}
+      grafana-image: ${{ inputs.run-playwright-with-grafana-image }}
       version-resolver-type: ${{ inputs.run-playwright-with-version-resolver-type }}
       limit: ${{ inputs.run-playwright-with-limit }}
       upload-artifacts: ${{ inputs.upload-playwright-artifacts }}
@@ -1014,6 +1043,8 @@ jobs:
           destination: ${{ env.gcs_artifacts_path_latest }}
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Upload GCS artifacts (commit)
         id: gcs-upload-commit
@@ -1023,6 +1054,8 @@ jobs:
           destination: ${{ env.gcs_artifacts_path_commit }}
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Define outputs
         id: outputs

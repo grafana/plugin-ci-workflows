@@ -52,6 +52,8 @@ func readGoVersionFromGoMod(path string) (string, error) {
 }
 
 func TestToolingVersions(t *testing.T) {
+	t.Parallel()
+
 	type toolingVersionsOutput struct {
 		NodeVersion     string `json:"nodeVersion"`
 		GoVersion       string `json:"goVersion"`
@@ -294,8 +296,11 @@ func TestToolingVersions(t *testing.T) {
 				// Apply custom inputs if provided in the test case
 				wfInputs = *tc.wfInputs
 			}
-			// Override the plugin directory input with the actual plugin folder
+			// Override the plugin directory input with the actual plugin folder.
+			// Disable Node setup caching because this test stops right after setup
+			// and never runs package installation, so Post Node has no cache directory to save.
 			wfInputs.PluginDirectory = workflow.Input(filepath.Join("tests", tc.folder))
+			wfInputs.NodeSetupCaching = workflow.Input(false)
 
 			// Base workflow options
 			wfOpts := []ci.WorkflowOption{

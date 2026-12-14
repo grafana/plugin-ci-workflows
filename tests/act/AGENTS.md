@@ -53,6 +53,7 @@ Mock external boundaries, not the behavior under test. The checked-in helpers su
 - GCS authentication/upload replacement with local file assertions;
 - Vault-secret and GitHub App-token step replacements;
 - GCOM HTTP handlers that receive requests from act containers;
+- HTTPS servers for real host names called with curl, such as `storage.googleapis.com` (`act.NewCurlHTTPSMock`; set its `CurlEnv()` on the steps that should use it);
 - Argo-workflow trigger replacement backed by an HTTP request spy;
 - generic Docker-accessible HTTP spies for request/input assertions;
 - pre-built plugin `dist` and packaged artifact fixtures through `tests/act/mockdata` and CI wrapper helpers.
@@ -98,9 +99,12 @@ Start from a representative test and keep the executable slice small:
 - `main_package_test.go` and `main_smoke_test.go` inspect uploaded artifacts.
 - `main_workflow_consistency_test.go` performs static workflow and release-configuration consistency checks.
 - `internal/workflow/ci/ci.go` provides CI workflow helpers.
+- `main_playwright_registry_test.go` runs the real `run` scripts of single Playwright workflow steps inside act.
 - `internal/act/act.go` implements the runner.
 
 Prefer assertions on outputs, artifacts, mocked files, summaries, and recorded HTTP requests. The runner also captures annotations.
+
+Never run workflow scripts with `bash` (or any other tool) directly on the host from a Go test. The result depends on the host's shell, tool versions and environment. To test a step script, give the step an `id`, take it from the workflow file with `Job.GetStep(id)` and run it inside act.
 
 ### Debug annotations
 

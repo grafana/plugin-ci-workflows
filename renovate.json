@@ -30,12 +30,6 @@
             "pinDigests": false
         },
         {
-            "matchFileNames": [
-                "actions/plugins/frontend-e2e-against-stack/**"
-            ],
-            "groupName": "frontend-e2e-against-stack dependencies"
-        },
-        {
             "description": "Automerge: minor/major updates need an approval from the Claude gate workflow before GitHub auto-merge fires",
             "matchUpdateTypes": [
                 "minor",
@@ -129,7 +123,7 @@
             "depNameTemplate": "plugin-validator",
             "packageNameTemplate": "grafana/plugin-validator",
             "datasourceTemplate": "github-releases",
-            "extractVersionTemplate": "^v?(?<version>.*)$"
+            "extractVersionTemplate": "^(?:plugin-validator/)?v(?<version>.+)$"
         },
         {
             "customType": "regex",

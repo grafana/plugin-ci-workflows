@@ -14,7 +14,7 @@ on:
   workflow_call:
     inputs:
       # Those inputs can be customized depending on the plugin's needs:
-      # Publishing options (GCS and/or catalog)
+      # Publishing options
       upload-gcs-latest:
         description: |
           If true, upload artifacts to the GCS latest path even when triggered from a non-release reference (branch).
@@ -23,11 +23,15 @@ on:
         type: boolean
         required: false
         default: false
-      gcs-only:
+      private-artifacts:
         description: |
-          Only publish the plugin to GCS, do not publish the plugin to the Grafana Plugin Catalog.
-        default: false
+          If true, upload the CI and release plugin ZIPs to the private GCS bucket `integration-artifacts-private`
+          instead of the public `integration-artifacts` bucket. Use it for security releases.
+          The catalog downloads the ZIPs with its own credentials. Other readers need GitHub OIDC,
+          see the `private-artifacts` input of ci.yml.
         type: boolean
+        required: false
+        default: false
       scopes:
         description: |
           Comma-separated list of scopes for the plugin version in the catalog.
@@ -42,7 +46,6 @@ on:
         description: |
           The deployment type used by the Argo Workflow to deploy the plugin to the specified environment(s) in Grafana Cloud.
           `trigger-argo` must also be true for Argo to be triggered.
-          `gcs_only` must be false for this to work.
 
           Supported values:
             - provisioned
@@ -138,6 +141,17 @@ on:
           If not specified, no authentication will be done.
         type: string
         required: false
+      run-playwright-with-enterprise-nightly-registry:
+        description: |
+          Optional registry path to pull the grafana-enterprise:nightly image from instead of Docker Hub
+          (e.g.: us-docker.pkg.dev/grafanalabs-dev/docker-grafana-enterprise-dev).
+          Only applies to the grafana-enterprise:nightly image, so run-playwright-with-grafana-image must be grafana-enterprise.
+          Other images are still pulled from Docker Hub. Can only be used from private or internal repositories.
+          Requires the plugin's docker-compose setup to read the GRAFANA_REPOSITORY variable (see create-plugin update).
+          The workflow authenticates to the registry host automatically.
+          If not specified, all images are pulled from Docker Hub.
+        type: string
+        required: false
       # https://github.com/grafana/plugin-actions/blob/main/e2e-version/action.yml
       run-playwright-with-grafana-dependency:
         description: "Optionally, use this input to pass a semver range of supported Grafana versions to test against. This is only used when version-resolver-type is plugin-grafana-dependency. If not provided, the action will try to read grafanaDependency from the plugin.json file."
@@ -153,6 +167,11 @@ on:
         type: boolean
         required: false
         default: false
+      run-playwright-with-grafana-image:
+        description: "The Grafana image to run Playwright E2E tests against: grafana (open source) or grafana-enterprise"
+        type: string
+        required: false
+        default: grafana
       run-playwright-with-version-resolver-type:
         description: Define which version resolver type to use for Playwright E2E tests.
         type: string
@@ -641,7 +660,7 @@ permissions:
 
 env:
   VAULT_INSTANCE: ops
-  GCS_ARTIFACTS_BUCKET: integration-artifacts
+  GCS_ARTIFACTS_BUCKET: ${{ inputs.private-artifacts && 'integration-artifacts-private' || 'integration-artifacts' }}
 
 jobs:
   setup:
@@ -872,6 +891,7 @@ jobs:
       run-playwright-with-grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       run-playwright-with-skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image }}
       run-playwright-with-skip-grafana-dev-image: ${{ inputs.run-playwright-with-skip-grafana-dev-image }}
+      run-playwright-with-grafana-image: ${{ inputs.run-playwright-with-grafana-image }}
       run-playwright-with-version-resolver-type: ${{ inputs.run-playwright-with-version-resolver-type }}
       run-playwright-with-limit: ${{ inputs.run-playwright-with-limit }}
       upload-playwright-artifacts: ${{ inputs.upload-playwright-artifacts }}
@@ -884,6 +904,7 @@ jobs:
       playwright-max-parallel: ${{ inputs.playwright-max-parallel }}
       playwright-secrets: ${{ inputs.playwright-secrets }}
       playwright-gar-registry: ${{ inputs.playwright-gar-registry }}
+      run-playwright-with-enterprise-nightly-registry: ${{ inputs.run-playwright-with-enterprise-nightly-registry }}
       playwright-browsers: ${{ inputs.playwright-browsers }}
 
       run-trufflehog: ${{ inputs.run-trufflehog }}
@@ -905,6 +926,7 @@ jobs:
 
       allow-unsigned: ${{ inputs.allow-unsigned }}
       signature-type: ${{ inputs.signature-type }}
+      private-artifacts: ${{ inputs.private-artifacts }}
 
       dist-artifacts-prefix: ${{ inputs.dist-artifacts-prefix }}
       dist-artifacts-retention-days: ${{ inputs.dist-artifacts-retention-days }}
@@ -988,7 +1010,6 @@ jobs:
       ${{
         !cancelled()
         && !inputs.docs-only
-        && !inputs.gcs-only
         && needs.setup.result == 'success'
         && needs.upload-to-gcs-release.result == 'success'
         && needs.ci.result == 'success'
@@ -1045,7 +1066,7 @@ jobs:
 
       - name: Get secrets from Vault
         id: get-secrets
-        uses: grafana/shared-workflows/actions/get-vault-secrets@2f1ddaf3ce1aa677356243d0dd584be33cfa35e3 # get-vault-secrets/v2.1
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
         with:
           vault_instance: ${{ env.VAULT_INSTANCE }}
           common_secrets: |
@@ -1088,12 +1109,24 @@ jobs:
           gcom-publish-token: ${{ steps.gcom-token.outputs.GCOM_PUBLISH_TOKEN }}
           gcloud-auth-token: ${{ steps.gcloud.outputs.id_token }}
 
+      - name: Login to Google Cloud (access token for private artifacts)
+        id: gcloud-private-artifacts
+        if: ${{ inputs.private-artifacts }}
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: "projects/304398677251/locations/global/workloadIdentityPools/github/providers/github-provider"
+          service_account: github-plugin-ci-workflows@grafanalabs-workload-identity.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+
       - name: Check artifact ZIP(s)
         id: check-artifact-zips
         uses: grafana/plugin-ci-workflows/actions/internal/plugins/publish/check-artifacts@main
         with:
           zips: ${{ needs.upload-to-gcs-release.outputs.gcs-zip-urls }}
           plugin-id: ${{ fromJSON(needs.ci.outputs.plugin).id }}
+          gcs-access-token: ${{ steps.gcloud-private-artifacts.outputs.access_token }}
 
       - name: Publish to catalog
         uses: grafana/plugin-ci-workflows/actions/plugins/publish/publish@main
@@ -1321,6 +1354,8 @@ jobs:
           destination: "${{ steps.paths.outputs.gcs_artifacts_release_path_tag }}/${{ matrix.platform }}"
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Upload GCS release artifact (latest)
         if: ${{ inputs.upload-gcs-latest || needs.setup.outputs.is-release-reference == 'true' }}
@@ -1331,6 +1366,8 @@ jobs:
           destination: "${{ steps.paths.outputs.gcs_artifacts_release_path_latest }}/${{ matrix.platform }}"
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       - name: Upload GCS release artifacts (latest, any)
         if: ${{ (inputs.upload-gcs-latest || needs.setup.outputs.is-release-reference == 'true') && matrix.platform == 'any' }}
@@ -1340,6 +1377,8 @@ jobs:
           destination: "${{ steps.paths.outputs.gcs_artifacts_release_path_latest }}"
           parent: false
           process_gcloudignore: false
+          # Resumable uploads fail on small checksum files, see #775
+          resumable: false
 
       # all zip artifacts are already present in /tmp/dist-artifacts
       # we can generate all the urls here in a single step
@@ -1397,9 +1436,8 @@ jobs:
     needs:
       - setup
       - ci
-      # Update the docs only after a successful GCOM deployment
-      # This dependency can be skipped if gcs-only is true. In that case, this step
-      # is still executed due to the "!(failure() || cancelled())" condition.
+      # Update the docs only after a successful GCOM deployment,
+      # unless in docs-only mode.
       - publish-to-catalog
     if: >-
       ${{
@@ -1446,8 +1484,6 @@ jobs:
       - setup
       - ci
       # Create the release only after a successful GCOM deployment
-      # This dependency can be skipped if gcs-only is true. In that case, this step
-      # is still executed due to the "!(failure() || cancelled())" condition.
       - publish-to-catalog
     if: >-
       ${{
@@ -1505,23 +1541,38 @@ jobs:
 
       - name: Create tag
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-        # Allow the tag creation to fail, in case it already exists
-        # (e.g.: created manually, or re-triggering a release).
+        # Unexpected errors still don't block the "Create Github release" step.
         continue-on-error: true
         with:
           script: |
             const { PLUGIN_VERSION } = process.env
-            github.rest.git.createRef({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: `refs/tags/v${PLUGIN_VERSION}`,
-              sha: context.sha
-            })
+            const { owner, repo } = context.repo
+            const tag = `v${PLUGIN_VERSION}`
+            try {
+              await github.rest.git.createRef({ owner, repo, ref: `refs/tags/${tag}`, sha: context.sha })
+              core.info(`Created tag ${tag} at ${context.sha}`)
+            } catch (error) {
+              // 422 means the tag already exists, e.g. it was created manually or the release is re-run
+              if (error.status !== 422) {
+                throw error
+              }
+              const { data: ref } = await github.rest.git.getRef({ owner, repo, ref: `tags/${tag}` })
+              let sha = ref.object.sha
+              if (ref.object.type === 'tag') {
+                const { data: annotated } = await github.rest.git.getTag({ owner, repo, tag_sha: sha })
+                sha = annotated.object.sha
+              }
+              if (sha === context.sha) {
+                core.notice(`Tag ${tag} already exists at ${sha}, reusing it`)
+              } else {
+                core.warning(`Tag ${tag} already exists and points to ${sha}, not to ${context.sha}. The release will use the existing tag.`)
+              }
+            }
         env:
           PLUGIN_VERSION: ${{ fromJSON(needs.ci.outputs.plugin).version }}
 
       - name: Create Github release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           draft: ${{ inputs.github-draft-release }}
           name: ${{ fromJSON(needs.ci.outputs.plugin).id }} v${{ fromJSON(needs.ci.outputs.plugin).version }}

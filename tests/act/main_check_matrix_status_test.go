@@ -9,12 +9,18 @@ import (
 )
 
 func TestCheckMatrixStatus(t *testing.T) {
+	t.Parallel()
+
 	for _, tc := range []struct {
 		name          string
 		results       string
 		expectSuccess bool
 	}{
 		{name: "success", results: "success", expectSuccess: true},
+		{name: "both jobs succeeded", results: "success,success", expectSuccess: true},
+		{name: "failure and skipped returns success=false", results: "failure,skipped", expectSuccess: false},
+		{name: "success and skipped returns success=false", results: "success,skipped", expectSuccess: false},
+		{name: "success and cancelled returns success=false", results: "success,cancelled", expectSuccess: false},
 		{name: "failure", results: "failure", expectSuccess: false},
 		{name: "cancelled", results: "cancelled", expectSuccess: false},
 	} {

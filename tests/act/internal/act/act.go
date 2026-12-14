@@ -86,6 +86,9 @@ type Runner struct {
 
 	// inGitHubActions indicates whether the runner is executing in a GitHub Actions environment.
 	inGitHubActions bool
+
+	// httpsMocksPath is the host directory with the CurlHTTPSMock files, if any (see NewCurlHTTPSMock).
+	httpsMocksPath string
 }
 
 // actionsCachePathBase is the base path for the action cache.
@@ -642,6 +645,9 @@ func (r *Runner) containerOptions() string {
 		// mocked GCS
 		"-v " + r.GCS.basePath + ":/gcs",
 	}
+	if r.httpsMocksPath != "" {
+		opts = append(opts, "-v "+r.httpsMocksPath+":"+httpsMocksContainerPath)
+	}
 
 	// On Linux, add --add-host for host.docker.internal (Docker Desktop handles this automatically)
 	// This is needed for local mock HTTP servers (e.g.: GCOM)
@@ -835,7 +841,11 @@ func copyDir(src, dst string) error {
 			return os.MkdirAll(dstPath, info.Mode())
 		}
 
-		// Copy file
+		// Prefer a hard link so per-runner action cache setup is near-instant on
+		// the same filesystem, falling back to a full copy when linking isn't possible.
+		if err := os.Link(path, dstPath); err == nil {
+			return nil
+		}
 		return copyFile(path, dstPath)
 	})
 }

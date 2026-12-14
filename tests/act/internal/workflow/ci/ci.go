@@ -119,9 +119,12 @@ type WorkflowInputs struct {
 	AllowUnsigned      *bool
 	Testing            *bool
 	BackendBuildTarget *string
+	RunBackendLint     *bool
+	RunBackendTests    *bool
 
 	DistArtifactsRetentionDays *int
 	DisableGCSUpload           *bool
+	PrivateArtifacts           *bool
 }
 
 // SetCIInputs sets the inputs for the CI workflow.
@@ -155,9 +158,12 @@ func SetCIInputs(dst *workflow.Job, inputs WorkflowInputs) {
 	workflow.SetJobInput(dst, "allow-unsigned", inputs.AllowUnsigned)
 	workflow.SetJobInput(dst, "testing", inputs.Testing)
 	workflow.SetJobInput(dst, "backend-build-target", inputs.BackendBuildTarget)
+	workflow.SetJobInput(dst, "run-backend-lint", inputs.RunBackendLint)
+	workflow.SetJobInput(dst, "run-backend-tests", inputs.RunBackendTests)
 
 	workflow.SetJobInput(dst, "dist-artifacts-retention-days", inputs.DistArtifactsRetentionDays)
 	workflow.SetJobInput(dst, "disable-gcs-upload", inputs.DisableGCSUpload)
+	workflow.SetJobInput(dst, "private-artifacts", inputs.PrivateArtifacts)
 }
 
 // WithWorkflowInputs sets the inputs for the CI workflow.
