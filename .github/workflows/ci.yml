@@ -907,6 +907,7 @@ jobs:
     needs:
       - test-and-build
     with:
+      dist-artifacts-prefix: ${{ inputs.dist-artifacts-prefix }}
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
@@ -939,6 +940,7 @@ jobs:
     needs:
       - test-and-build
     with:
+      dist-artifacts-prefix: ${{ inputs.dist-artifacts-prefix }}
       id: ${{ fromJSON(needs.test-and-build.outputs.plugin).id}}
       version: ${{ fromJSON(needs.test-and-build.outputs.plugin).version}}
       gar-registry: ${{ inputs.playwright-gar-registry }}
@@ -1003,6 +1005,14 @@ jobs:
         shell: bash
         env:
           RETENTION_DAYS: ${{ inputs.dist-artifacts-retention-days }}
+
+      - name: Check dist-artifacts belong to this build
+        id: check-dist-artifacts
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        with:
+          path: /tmp/${{ inputs.dist-artifacts-prefix }}dist-artifacts
+          name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
+          universal-zip: ${{ needs.test-and-build.outputs.universal-zip }}
 
       - name: Login to Google Cloud
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0

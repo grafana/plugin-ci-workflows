@@ -963,6 +963,14 @@ jobs:
         env:
           RETENTION_DAYS: ${{ inputs.dist-artifacts-retention-days }}
 
+      - name: Check dist-artifacts belong to this build
+        id: check-dist-artifacts
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        with:
+          path: /tmp/dist-artifacts
+          name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
+          universal-zip: ${{ needs.ci.outputs.universal-zip }}
+
       - name: Generate artifact attestation
         if: ${{ inputs.attestation }}
         id: attestation
@@ -1283,6 +1291,14 @@ jobs:
         env:
           RETENTION_DAYS: ${{ inputs.dist-artifacts-retention-days }}
 
+      - name: Check dist-artifacts belong to this build
+        id: check-dist-artifacts
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        with:
+          path: /tmp/dist-artifacts
+          name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
+          universal-zip: ${{ needs.ci.outputs.universal-zip }}
+
       - name: Prepare "latest" artifacts
         run: |
           cp -r /tmp/dist-artifacts /tmp/dist-artifacts-latest
@@ -1499,6 +1515,14 @@ jobs:
         shell: bash
         env:
           RETENTION_DAYS: ${{ inputs.dist-artifacts-retention-days }}
+
+      - name: Check dist-artifacts belong to this build
+        id: check-dist-artifacts
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        with:
+          path: /tmp/dist-artifacts
+          name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
+          universal-zip: ${{ needs.ci.outputs.universal-zip }}
 
       - name: Parse changelog
         id: changelog
