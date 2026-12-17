@@ -1,5 +1,35 @@
 # Changelog
 
+## [13.0.3](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v13.0.2...ci-cd-workflows/v13.0.3) (2026-12-17)
+
+
+### 🐛 Bug Fixes
+
+* **ci:** honor dist-artifacts-prefix in playwright and check downloaded artifacts ([#1330](https://github.com/grafana/plugin-ci-workflows/issues/1330)) ([98ea358](https://github.com/grafana/plugin-ci-workflows/commit/98ea3584099bc81bbbf5931e9271351ae275778e))
+* **security/unknown/tests/simple-backend:** update module golang.org/x/net to v0.64.0 [security] ([#1490](https://github.com/grafana/plugin-ci-workflows/issues/1490)) ([8e7089e](https://github.com/grafana/plugin-ci-workflows/commit/8e7089e30f6255e21483a203ad1c4c6f1e20050e))
+
+
+### ⚡ Performance Improvements
+
+* **tests:** speed up act tests ([#1469](https://github.com/grafana/plugin-ci-workflows/issues/1469)) ([496120f](https://github.com/grafana/plugin-ci-workflows/commit/496120f763555798273f0130aa76707da6de7887))
+
+
+### 🔧 Chores
+
+* **deps:** lock file maintenance ([#1492](https://github.com/grafana/plugin-ci-workflows/issues/1492)) ([9fad322](https://github.com/grafana/plugin-ci-workflows/commit/9fad322de24158f1ce0af9a5dcc331064066f35b))
+* **deps:** lock file maintenance ([#1497](https://github.com/grafana/plugin-ci-workflows/issues/1497)) ([331765a](https://github.com/grafana/plugin-ci-workflows/commit/331765acf518becd8d48f1beddf2eab65aeb4022))
+* **deps:** lock file maintenance ([#1501](https://github.com/grafana/plugin-ci-workflows/issues/1501)) ([3187e0b](https://github.com/grafana/plugin-ci-workflows/commit/3187e0b85e606312502bb0869e0255f313fd17c3))
+* **deps:** update anthropics/claude-code-action action to v1.0.298 ([#1498](https://github.com/grafana/plugin-ci-workflows/issues/1498)) ([09f9fee](https://github.com/grafana/plugin-ci-workflows/commit/09f9fee5df91d4b9f51e9b3f57f48011ffc47788))
+* **deps:** update dependency glob to v15.0.3 ([#1493](https://github.com/grafana/plugin-ci-workflows/issues/1493)) ([523cbe2](https://github.com/grafana/plugin-ci-workflows/commit/523cbe2c8c5c58d0e062d4f58d8c603892d0ab92))
+* **deps:** update dependency plugin-validator to v0.57.4 ([#1494](https://github.com/grafana/plugin-ci-workflows/issues/1494)) ([1a9818a](https://github.com/grafana/plugin-ci-workflows/commit/1a9818a53a69ddac179af16d26fbbcede1ef3310))
+* **deps:** update dependency prettier to v3.10.3 ([#1502](https://github.com/grafana/plugin-ci-workflows/issues/1502)) ([85653a8](https://github.com/grafana/plugin-ci-workflows/commit/85653a83b912eea438202e92619fd7c2d377649e))
+* **deps:** update dependency webpack-cli to v7.3.3 ([#1495](https://github.com/grafana/plugin-ci-workflows/issues/1495)) ([3df9630](https://github.com/grafana/plugin-ci-workflows/commit/3df96306e42e461020356b184171583f8e2d4f4e))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([#1496](https://github.com/grafana/plugin-ci-workflows/issues/1496)) ([5df29d8](https://github.com/grafana/plugin-ci-workflows/commit/5df29d8dc6c29717d9f2fd61f0eb84d5f24be0ea))
+* **deps:** update grafana monorepo to v13.2.0 ([#975](https://github.com/grafana/plugin-ci-workflows/issues/975)) ([683a3f9](https://github.com/grafana/plugin-ci-workflows/commit/683a3f9092eaa74bbe64a4a5fe7a202bde4f7d74))
+* **deps:** update grafana monorepo to v13.3.2 and react to v19 ([#1455](https://github.com/grafana/plugin-ci-workflows/issues/1455)) ([1de2a11](https://github.com/grafana/plugin-ci-workflows/commit/1de2a111d25877bfe181ff933e4c0a00521ec76d))
+* **deps:** update module github.com/grafana/grafana-plugin-sdk-go to v0.303.3 ([#1499](https://github.com/grafana/plugin-ci-workflows/issues/1499)) ([ab74548](https://github.com/grafana/plugin-ci-workflows/commit/ab74548d3df873de9852b2207db717d6bfc8df76))
+* **deps:** update softprops/action-gh-release action to v3.0.6 ([#1500](https://github.com/grafana/plugin-ci-workflows/issues/1500)) ([e9e660b](https://github.com/grafana/plugin-ci-workflows/commit/e9e660bf9a0cde3e65a8e56dae37d880ba627ef5))
+
 ## [13.0.2](https://github.com/grafana/plugin-ci-workflows/compare/ci-cd-workflows/v13.0.1...ci-cd-workflows/v13.0.2) (2026-12-10)
 
 
