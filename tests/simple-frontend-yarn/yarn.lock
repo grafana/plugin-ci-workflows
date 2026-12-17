@@ -558,8 +558,8 @@ __metadata:
   linkType: hard
 
 "@codemirror/lang-yaml@npm:^6.1.3":
-  version: 6.1.3
-  resolution: "@codemirror/lang-yaml@npm:6.1.3"
+  version: 6.1.4
+  resolution: "@codemirror/lang-yaml@npm:6.1.4"
   dependencies:
     "@codemirror/autocomplete": "npm:^6.0.0"
     "@codemirror/language": "npm:^6.0.0"
@@ -567,8 +567,8 @@ __metadata:
     "@lezer/common": "npm:^1.2.0"
     "@lezer/highlight": "npm:^1.2.0"
     "@lezer/lr": "npm:^1.0.0"
-    "@lezer/yaml": "npm:^1.0.0"
-  checksum: 10c0/ed09b77ca157c8e1c760e1bcbe4c868c5d27f7a8b02fbad60bd0d15344b0256e38ac46de5134b2d111a386d8cba9cd3fea04127059e26dd72e892f20669af07e
+    "@lezer/yaml": "npm:^1.1.0"
+  checksum: 10c0/fd88830443a01a3753507af40a90320b5342f51eaf3b97be845bc15a91efea88ceb0668c7ac0027205bcb61d8ed1a467ece0c886f4ec63b68d31035cf1cb8935
   languageName: node
   linkType: hard
 
@@ -901,15 +901,15 @@ __metadata:
   linkType: hard
 
 "@es-joy/jsdoccomment@npm:^1.1.0, @es-joy/jsdoccomment@npm:~1.2.5":
-  version: 1.2.8
-  resolution: "@es-joy/jsdoccomment@npm:1.2.8"
+  version: 1.2.9
+  resolution: "@es-joy/jsdoccomment@npm:1.2.9"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.1"
-  checksum: 10c0/a40a8366617de12381598e3b97b62b4399f9141e4278482fbee5df3ce087e88834b5ff2300911cc596ca977a6bf0b49abfd63928d95eaa86431215867e769e99
+  checksum: 10c0/da6b00722de64e0ba233db4532fb631bfd1ff14338c44b6c6bdfda590ab0025ea8e5ea07bc0629d62bae1c20bd7bb71b862d83aba8d32da52813aaadee57df3c
   languageName: node
   linkType: hard
 
@@ -1927,11 +1927,11 @@ __metadata:
   linkType: hard
 
 "@lezer/lr@npm:^1.0.0, @lezer/lr@npm:^1.3.0, @lezer/lr@npm:^1.4.0":
-  version: 1.4.13
-  resolution: "@lezer/lr@npm:1.4.13"
+  version: 1.4.14
+  resolution: "@lezer/lr@npm:1.4.14"
   dependencies:
     "@lezer/common": "npm:^1.0.0"
-  checksum: 10c0/2af71762c5b207e143b2bfe8694368e0b2be01e371c8dd9b0c454176d78639572b2f6428934b28c63eff9623b947e137e95f6c7439f18ff6b924b4951e11045d
+  checksum: 10c0/9995473d4f3cc81d5a3754547ccfdb8466107833a29ee9e09c9a118e84de7c83d5f1a7084c3bbcf52bcb11adcbae831171ea34d6c08e928b7989a6f13adcc5a7
   languageName: node
   linkType: hard
 
@@ -1956,14 +1956,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lezer/yaml@npm:^1.0.0":
-  version: 1.0.4
-  resolution: "@lezer/yaml@npm:1.0.4"
+"@lezer/yaml@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@lezer/yaml@npm:1.1.0"
   dependencies:
     "@lezer/common": "npm:^1.2.0"
     "@lezer/highlight": "npm:^1.0.0"
     "@lezer/lr": "npm:^1.4.0"
-  checksum: 10c0/3b93d05b00bca843954752487019b3a8a97c46756987e7867612cc52772b220b70c102c3ce59e57b318683383f3734fdd657f9f86bdd4689314e9a194aa63367
+  checksum: 10c0/30be798dd5388914488a6001aa97872aebcf1a081f76897965e27795f7b8774476df08131e80ba3e0b8a608cf0486f836acc13b176973010c09433a8f292b3ea
   languageName: node
   linkType: hard
 
@@ -8235,9 +8235,9 @@ __metadata:
   linkType: hard
 
 "papaparse@npm:^5.5.3":
-  version: 5.7.1
-  resolution: "papaparse@npm:5.7.1"
-  checksum: 10c0/623319ba95fb35b3d1b105810649545e2e615b842c4ed2fb76217640a0e3343f51ef09163b32bff8df9f47efaa7e528457773da5b434fbf95beee742f3854a1b
+  version: 5.7.2
+  resolution: "papaparse@npm:5.7.2"
+  checksum: 10c0/c972043024026c644866b46a4ebef3af7d5a5ef6babaedb9b332de2c2f86fbec1dd10974d40674a5b932549846ebd34907c6df5ae6915a796ddcece1fa728ef3
   languageName: node
   linkType: hard
 
@@ -8336,9 +8336,9 @@ __metadata:
   linkType: hard
 
 "path-scurry@npm:^4.1.0":
-  version: 4.1.1
-  resolution: "path-scurry@npm:4.1.1"
-  checksum: 10c0/0312241264dae2e86a7c8a5be4d242d083eb13874f424c8d3567934484a218126f7afee88b7fa03c8e79a5f5a7e57530dd5adf473597e9dec1bff30519f88b74
+  version: 4.1.2
+  resolution: "path-scurry@npm:4.1.2"
+  checksum: 10c0/0e053df25b514681262beed81c065c38b58ba01fac80372eab9d239752bd3b0f1103b1b3cd5bbe1ed62e6c3eaac1202e5bee48dc31504f052a0b5fe75a8d8b47
   languageName: node
   linkType: hard
 
