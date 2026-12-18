@@ -1,0 +1,16 @@
+name: Test Observability
+description: Provides the path of the Playwright reporter that sends test results to Grafana Labs' internal Test Observability stack.
+
+outputs:
+  reporter-path:
+    description: Absolute path of the reporter file, to use as PW_TEST_REPORTER.
+    value: ${{ github.action_path }}/reporter.cjs
+
+runs:
+  using: composite
+  steps:
+    - name: Check reporter exists
+      shell: bash
+      env:
+        REPORTER_PATH: ${{ github.action_path }}/reporter.cjs
+      run: test -f "${REPORTER_PATH}"
