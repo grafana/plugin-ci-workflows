@@ -32,6 +32,7 @@ var knownWorkflows = []workflowEntry{
 	{path: "pr-checks-lint.yml", internal: true},
 	{path: "pr-checks-semantic-title.yml", internal: true},
 	{path: "pr-checks-test-ci.yml", internal: true},
+	{path: "pr-checks-test-observability.yml", internal: true},
 	{path: "pr-checks-workflow-references.yml", internal: true},
 	{path: "release-please-pr-update-tagged-references.yml", internal: true},
 	{path: "release-please-restore-rolling-release.yml", internal: true},
