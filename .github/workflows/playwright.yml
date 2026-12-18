@@ -191,7 +191,7 @@ jobs:
 
       - name: Setup
         id: setup
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/setup@sunker/test-observability
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/setup@main
         with:
           plugin-directory: ${{ inputs.plugin-directory }}
           node-version: ${{ inputs.node-version }}
@@ -632,7 +632,7 @@ jobs:
         if: inputs.report-test-results
         id: testobs
         continue-on-error: true
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-results@sunker/test-observability
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-results@main
 
       # Common secrets only, so Vault uses its open role, which works on every ref. A failure must never fail the job.
       - name: Get test results token
@@ -674,6 +674,6 @@ jobs:
     if: always()
     steps:
       - name: Check matrix job status
-        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@sunker/test-observability
+        uses: grafana/plugin-ci-workflows/actions/internal/check-matrix-status@main
         with:
           results: ${{ join(needs.*.result, ',') }}
