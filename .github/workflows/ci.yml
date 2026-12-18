@@ -154,6 +154,11 @@ on:
         type: boolean
         required: false
         default: true
+      test-observability:
+        description: Send Playwright test results to Grafana Labs' internal Test Observability stack. Fork PRs and merge queue runs never send.
+        type: boolean
+        required: false
+        default: true
       run-playwright-docker:
         description: |
           Whether to run dockerized Playwright E2E tests.
@@ -551,7 +556,10 @@ jobs:
             const isTrustedEvent = ['push', 'workflow_dispatch', 'release'].includes(context.eventName);
             const isTrusted = (isTrustedEvent || (isPR && !isForkPR)) && !isMergeQueueRef && !isTesting && (!isBot || isTrustedBot);
 
-            const o = { isTrusted, isForkPR };
+            // a logs:write token for a dev stack needs less protection than isTrusted gives, so bots and scheduled runs are included
+            const isTestObservabilityAllowed = !isForkPR && !isMergeQueueRef && !isTesting;
+
+            const o = { isTrusted, isForkPR, isTestObservabilityAllowed };
             console.log(JSON.stringify(o));
             return o
         env:
@@ -932,6 +940,7 @@ jobs:
       playwright-browsers: ${{ inputs.playwright-browsers }}
       node-setup-caching: ${{ inputs.node-setup-caching }}
       playwright-caching: ${{ inputs.playwright-caching }}
+      test-observability: ${{ inputs.test-observability && fromJson(needs.test-and-build.outputs.workflow-context).isTestObservabilityAllowed }}
 
   playwright-docker:
     name: Plugins - Dockerized Playwright E2E tests
