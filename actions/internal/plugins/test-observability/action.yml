@@ -3,14 +3,20 @@ description: Provides the path of the Playwright reporter that sends test result
 
 outputs:
   reporter-path:
-    description: Absolute path of the reporter file, to use as PW_TEST_REPORTER.
-    value: ${{ github.action_path }}/reporter.cjs
+    description: Absolute path of the reporter file, to use as PW_TEST_REPORTER. Empty if the file is missing.
+    value: ${{ steps.reporter.outputs.path }}
 
 runs:
   using: composite
   steps:
-    - name: Check reporter exists
+    # github.action_path is empty in outputs.value, so the path has to come from a step
+    - name: Resolve reporter path
+      id: reporter
       shell: bash
-      env:
-        REPORTER_PATH: ${{ github.action_path }}/reporter.cjs
-      run: test -f "${REPORTER_PATH}"
+      run: |
+        reporter="${GITHUB_ACTION_PATH}/reporter.cjs"
+        if [ -f "${reporter}" ]; then
+          echo "path=${reporter}" >> "$GITHUB_OUTPUT"
+        else
+          echo "::warning::Test Observability reporter not found at ${reporter}, results will not be sent"
+        fi

@@ -631,6 +631,7 @@ jobs:
       - name: Set up Test Observability
         if: inputs.test-observability
         id: testobs
+        continue-on-error: true
         uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-observability@sunker/test-observability
 
       # Common secrets only, so Vault uses its open role, which works on every ref. A failure must never fail the job.

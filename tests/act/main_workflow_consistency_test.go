@@ -582,6 +582,7 @@ func TestPlaywrightTestObservabilityIsWired(t *testing.T) {
 
 	setup := job.Steps[index["testobs"]]
 	require.Equal(t, "inputs.test-observability", setup.If)
+	require.True(t, setup.ContinueOnError, "a missing reporter must never fail the job")
 	require.Equal(t, "grafana/plugin-ci-workflows/actions/internal/plugins/test-observability@main", setup.Uses)
 
 	secrets := job.Steps[index["testobs-secrets"]]
