@@ -129,6 +129,11 @@ on:
         type: boolean
         required: false
         default: true
+      report-test-results:
+        description: Send Playwright test results (pass, fail and retries per test) to a Grafana Labs Grafana Cloud stack, to track flaky tests across plugins. Fork PRs and merge queue runs never send.
+        type: boolean
+        required: false
+        default: true
       run-playwright-docker:
         description: Whether to run dockerized Playwright E2E tests.
         type: boolean
@@ -887,6 +892,7 @@ jobs:
       plugin-validator-config-path: ${{ inputs.plugin-validator-config-path }}
 
       run-playwright: ${{ inputs.run-playwright }}
+      report-test-results: ${{ inputs.report-test-results }}
       run-playwright-docker: ${{ inputs.run-playwright-docker }}
       run-playwright-with-grafana-dependency: ${{ inputs.run-playwright-with-grafana-dependency }}
       run-playwright-with-skip-grafana-nightly-image: ${{ inputs.run-playwright-with-skip-grafana-nightly-image }}
