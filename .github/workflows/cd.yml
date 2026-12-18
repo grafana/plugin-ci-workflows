@@ -865,7 +865,7 @@ jobs:
 
   ci:
     name: CI
-    uses: grafana/plugin-ci-workflows/.github/workflows/ci.yml@main
+    uses: grafana/plugin-ci-workflows/.github/workflows/ci.yml@sunker/test-observability
     needs:
       - setup
     with:
@@ -971,7 +971,7 @@ jobs:
 
       - name: Check dist-artifacts belong to this build
         id: check-dist-artifacts
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@sunker/test-observability
         with:
           path: /tmp/dist-artifacts
           name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
@@ -1107,7 +1107,7 @@ jobs:
 
       - name: Check and create stub
         id: check-and-create-stub
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/publish/check-and-create-stub@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/publish/check-and-create-stub@sunker/test-observability
         if: ${{ matrix.environment != 'prod' && matrix.environment != 'prod-canary' }}
         with:
           plugin-id: ${{ fromJSON(needs.ci.outputs.plugin).id }}
@@ -1128,14 +1128,14 @@ jobs:
 
       - name: Check artifact ZIP(s)
         id: check-artifact-zips
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/publish/check-artifacts@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/publish/check-artifacts@sunker/test-observability
         with:
           zips: ${{ needs.upload-to-gcs-release.outputs.gcs-zip-urls }}
           plugin-id: ${{ fromJSON(needs.ci.outputs.plugin).id }}
           gcs-access-token: ${{ steps.gcloud-private-artifacts.outputs.access_token }}
 
       - name: Publish to catalog
-        uses: grafana/plugin-ci-workflows/actions/plugins/publish/publish@main
+        uses: grafana/plugin-ci-workflows/actions/plugins/publish/publish@sunker/test-observability
         with:
           zips: ${{ needs.upload-to-gcs-release.outputs.gcs-zip-urls }}
           environment: ${{ matrix.environment == 'prod-canary' && 'prod' || matrix.environment }}
@@ -1299,7 +1299,7 @@ jobs:
 
       - name: Check dist-artifacts belong to this build
         id: check-dist-artifacts
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@sunker/test-observability
         with:
           path: /tmp/dist-artifacts
           name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
@@ -1476,7 +1476,7 @@ jobs:
           permission_set: website-docs
 
       - name: Publish docs
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/docs/publish@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/docs/publish@sunker/test-observability
         with:
           id: ${{ fromJSON(needs.ci.outputs.plugin).id }}
           version: ${{ fromJSON(needs.ci.outputs.plugin).version }}
@@ -1524,7 +1524,7 @@ jobs:
 
       - name: Check dist-artifacts belong to this build
         id: check-dist-artifacts
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/check-dist-artifacts@sunker/test-observability
         with:
           path: /tmp/dist-artifacts
           name: ${{ inputs.dist-artifacts-prefix }}dist-artifacts
@@ -1532,7 +1532,7 @@ jobs:
 
       - name: Parse changelog
         id: changelog
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/changelog@main
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/changelog@sunker/test-observability
         with:
           changelog-path: ${{ inputs.plugin-directory }}/CHANGELOG.md
 
