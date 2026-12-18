@@ -118,7 +118,7 @@ async function captureOutput(fn) {
   const original = process.stdout.write;
   const lines = [];
   process.stdout.write = function (chunk, ...rest) {
-    if (typeof chunk === "string" && chunk.startsWith("test-observability:")) {
+    if (typeof chunk === "string" && chunk.startsWith("test-results:")) {
       lines.push(chunk.trimEnd());
       return true;
     }
@@ -199,7 +199,7 @@ test("a passing test becomes one record with all fields", async (t) => {
   assert.equal(a["testobs.owners"], "@grafana/team-a,@grafana/team-b");
   assert.equal(a["testobs.error.message"], undefined);
   assert.equal(returned, undefined);
-  assert.match(output[0], /^test-observability: sent 1 records in \d+\.\ds$/);
+  assert.match(output[0], /^test-results: sent 1 results to Grafana Cloud in \d+\.\ds$/);
 });
 
 test("a fail then pass gives two records with attempts 1 and 2", async (t) => {
@@ -485,7 +485,7 @@ test("records are sent in batches of 500", async (t) => {
   );
   assert.equal(attrs(records[0].attributes)["test.case.name"], "t0");
   assert.equal(attrs(records[1202].attributes)["test.case.name"], "t1202");
-  assert.match(output[0], /sent 1203 records/);
+  assert.match(output[0], /sent 1203 results to Grafana Cloud/);
 });
 
 test("records over the cap are dropped and counted", async (t) => {
@@ -499,7 +499,7 @@ test("records over the cap are dropped and counted", async (t) => {
     runs: Array.from({ length: 5 }, () => [fakeTest({ file }), fakeResult()]),
   });
   assert.equal(records.length, 3);
-  assert.match(output[0], /^test-observability: sent 3 records in \d+\.\ds, dropped 2$/);
+  assert.match(output[0], /^test-results: sent 3 results to Grafana Cloud in \d+\.\ds, dropped 2$/);
 });
 
 test("one deadline covers all batches", async (t) => {
@@ -517,7 +517,7 @@ test("one deadline covers all batches", async (t) => {
   });
   assert.ok(requests.length < 6, `expected the deadline to stop sending, got ${requests.length} requests`);
   assert.ok(elapsedMs < 1500, `expected to stop near 500ms, took ${elapsedMs}ms`);
-  assert.deepEqual(output, ["test-observability: send failed (TimeoutError)"]);
+  assert.deepEqual(output, ["test-results: send failed (TimeoutError)"]);
 });
 
 test("without a token nothing is sent and the variable is gone", async (t) => {
@@ -531,7 +531,7 @@ test("without a token nothing is sent and the variable is gone", async (t) => {
   });
   assert.equal(requests.length, 0);
   assert.equal(process.env.TESTOBS_TOKEN, undefined);
-  assert.deepEqual(output, ["test-observability: no token, skipping"]);
+  assert.deepEqual(output, ["test-results: no token, skipping"]);
   assert.equal(reporter.printsToStdio(), false);
 });
 
@@ -550,7 +550,7 @@ test("a server error is reported and never thrown", async (t) => {
     runs: [[fakeTest({ file: path.join(repo.root, "a.spec.ts") }), fakeResult()]],
   });
   assert.equal(returned, undefined);
-  assert.deepEqual(output, ["test-observability: send failed (HTTP 500)"]);
+  assert.deepEqual(output, ["test-results: send failed (HTTP 500)"]);
 });
 
 test("a server that hangs is cut off at the timeout", async (t) => {
@@ -563,7 +563,7 @@ test("a server that hangs is cut off at the timeout", async (t) => {
     runs: [[fakeTest({ file: path.join(repo.root, "a.spec.ts") }), fakeResult()]],
   });
   assert.ok(elapsedMs < 2000, `took ${elapsedMs}ms`);
-  assert.deepEqual(output, ["test-observability: send failed (TimeoutError)"]);
+  assert.deepEqual(output, ["test-results: send failed (TimeoutError)"]);
 });
 
 test("an unreachable server is reported and never thrown", async (t) => {
@@ -580,7 +580,7 @@ test("an unreachable server is reported and never thrown", async (t) => {
     runs: [[fakeTest({ file: path.join(repo.root, "a.spec.ts") }), fakeResult()]],
   });
   assert.equal(output.length, 1);
-  assert.match(output[0], /^test-observability: send failed \(\w+\)$/);
+  assert.match(output[0], /^test-results: send failed \(\w+\)$/);
 });
 
 test("the token never shows up in the output", async (t) => {
@@ -601,7 +601,7 @@ test("missing endpoint settings are reported and never thrown", async (t) => {
     env: { TESTOBS_OTLP_ENDPOINT: undefined },
     runs: [[fakeTest({ file: path.join(repo.root, "a.spec.ts") }), fakeResult()]],
   });
-  assert.deepEqual(output, ["test-observability: send failed (ConfigError)"]);
+  assert.deepEqual(output, ["test-results: send failed (ConfigError)"]);
 });
 
 test("a malformed test object is skipped and the others are still sent", async (t) => {

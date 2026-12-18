@@ -1,4 +1,4 @@
-name: Test the Test Observability reporter
+name: Test the test results reporter
 on:
   push:
     branches:
@@ -15,8 +15,8 @@ permissions:
   contents: read
 
 jobs:
-  reporter:
-    name: Reporter unit tests
+  test-results-reporter:
+    name: Test results reporter unit tests
     runs-on: ubuntu-arm64-small
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,4 +29,4 @@ jobs:
           node-version: "24"
 
       - name: Run reporter tests
-        run: node --test "actions/internal/plugins/test-observability/*.test.cjs"
+        run: node --test "actions/internal/plugins/test-results/*.test.cjs"

@@ -146,7 +146,7 @@ function toAttributes(entries) {
   return attributes;
 }
 
-class TestObservabilityReporter {
+class TestResultsReporter {
   constructor() {
     this._token = process.env.TESTOBS_TOKEN || "";
     delete process.env.TESTOBS_TOKEN;
@@ -210,7 +210,7 @@ class TestObservabilityReporter {
 
   async onEnd() {
     if (!this._token) {
-      process.stdout.write("test-observability: no token, skipping\n");
+      process.stdout.write("test-results: no token, skipping\n");
       return;
     }
     const startedAt = Date.now();
@@ -224,10 +224,10 @@ class TestObservabilityReporter {
       }
       const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
       const dropped = this._dropped > 0 ? `, dropped ${this._dropped}` : "";
-      process.stdout.write(`test-observability: sent ${this._records.length} records in ${seconds}s${dropped}\n`);
+      process.stdout.write(`test-results: sent ${this._records.length} results to Grafana Cloud in ${seconds}s${dropped}\n`);
     } catch (error) {
       const reason = error instanceof HttpError ? `HTTP ${error.status}` : (error && error.name) || "Error";
-      process.stdout.write(`test-observability: send failed (${reason})\n`);
+      process.stdout.write(`test-results: send failed (${reason})\n`);
     }
   }
 
@@ -344,4 +344,4 @@ class TestObservabilityReporter {
   }
 }
 
-module.exports = TestObservabilityReporter;
+module.exports = TestResultsReporter;

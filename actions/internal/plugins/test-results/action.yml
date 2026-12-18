@@ -1,5 +1,5 @@
-name: Test Observability
-description: Provides the path of the Playwright reporter that sends test results to Grafana Labs' internal Test Observability stack.
+name: Test results reporter
+description: Provides the path of the Playwright reporter that sends test results to a Grafana Labs Grafana Cloud stack.
 
 outputs:
   reporter-path:
@@ -18,5 +18,5 @@ runs:
         if [ -f "${reporter}" ]; then
           echo "path=${reporter}" >> "$GITHUB_OUTPUT"
         else
-          echo "::warning::Test Observability reporter not found at ${reporter}, results will not be sent"
+          echo "::warning::Test results reporter not found at ${reporter}, results will not be sent"
         fi

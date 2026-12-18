@@ -140,8 +140,8 @@ on:
         type: string
         required: false
         default: chromium
-      test-observability:
-        description: Send Playwright test results to Grafana Labs' internal Test Observability stack.
+      report-test-results:
+        description: Send Playwright test results (pass, fail and retries per test) to a Grafana Labs Grafana Cloud stack, to track flaky tests across plugins.
         type: boolean
         required: false
         default: false
@@ -628,15 +628,15 @@ jobs:
         env:
           DOCKER_COMPOSE_FILE: ${{ inputs.docker-compose-file }}
 
-      - name: Set up Test Observability
-        if: inputs.test-observability
+      - name: Set up test results reporter
+        if: inputs.report-test-results
         id: testobs
         continue-on-error: true
-        uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-observability@sunker/test-observability
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-results@sunker/test-observability
 
       # Common secrets only, so Vault uses its open role, which works on every ref. A failure must never fail the job.
-      - name: Get Test Observability token
-        if: inputs.test-observability
+      - name: Get test results token
+        if: inputs.report-test-results
         id: testobs-secrets
         continue-on-error: true
         timeout-minutes: 1
@@ -649,8 +649,8 @@ jobs:
         run: ${{ steps.setup.outputs.node-package-manager-exec-local-cmd }} playwright test --config "${PLAYWRIGHT_CONFIG}"
         env:
           PLAYWRIGHT_CONFIG: ${{ inputs.playwright-config }}
-          PW_TEST_REPORTER: ${{ inputs.test-observability && steps.testobs.outputs.reporter-path || '' }}
-          TESTOBS_TOKEN: ${{ inputs.test-observability && steps.testobs-secrets.outcome == 'success' && fromJSON(steps.testobs-secrets.outputs.secrets).TESTOBS_TOKEN || '' }}
+          PW_TEST_REPORTER: ${{ inputs.report-test-results && steps.testobs.outputs.reporter-path || '' }}
+          TESTOBS_TOKEN: ${{ inputs.report-test-results && steps.testobs-secrets.outcome == 'success' && fromJSON(steps.testobs-secrets.outputs.secrets).TESTOBS_TOKEN || '' }}
           TESTOBS_OTLP_ENDPOINT: https://otlp-gateway-dev-us-east-0.grafana-dev.net/otlp
           TESTOBS_INSTANCE_ID: "71159"
           TESTOBS_GRAFANA_IMAGE: ${{ matrix.GRAFANA_IMAGE.NAME }}

@@ -32,7 +32,7 @@ var knownWorkflows = []workflowEntry{
 	{path: "pr-checks-lint.yml", internal: true},
 	{path: "pr-checks-semantic-title.yml", internal: true},
 	{path: "pr-checks-test-ci.yml", internal: true},
-	{path: "pr-checks-test-observability.yml", internal: true},
+	{path: "pr-checks-test-results.yml", internal: true},
 	{path: "pr-checks-workflow-references.yml", internal: true},
 	{path: "release-please-pr-update-tagged-references.yml", internal: true},
 	{path: "release-please-restore-rolling-release.yml", internal: true},
@@ -529,17 +529,17 @@ func findPluginActionDirs(root string) ([]string, error) {
 	return dirs, err
 }
 
-func TestPlaywrightTestObservabilityIsWired(t *testing.T) {
+func TestPlaywrightTestResultsReportingIsWired(t *testing.T) {
 	t.Parallel()
 
-	const input = "test-observability"
+	const input = "report-test-results"
 
 	ciWf, err := workflow.NewBaseWorkflowFromFile(filepath.Join(".github", "workflows", "ci.yml"))
 	require.NoError(t, err)
 	require.Contains(t, ciWf.On.WorkflowCall.Inputs, input)
 	require.Equal(t, true, ciWf.On.WorkflowCall.Inputs[input].Default)
 	require.Equal(t,
-		"${{ inputs.test-observability && fromJson(needs.test-and-build.outputs.workflow-context).isTestObservabilityAllowed }}",
+		"${{ inputs.report-test-results && fromJson(needs.test-and-build.outputs.workflow-context).isTestResultsReportingAllowed }}",
 		ciWf.Jobs["playwright"].With[input],
 	)
 
@@ -547,7 +547,7 @@ func TestPlaywrightTestObservabilityIsWired(t *testing.T) {
 	require.NoError(t, err)
 	require.Contains(t, cdWf.On.WorkflowCall.Inputs, input)
 	require.Equal(t, true, cdWf.On.WorkflowCall.Inputs[input].Default)
-	require.Equal(t, "${{ inputs.test-observability }}", cdWf.Jobs["ci"].With[input])
+	require.Equal(t, "${{ inputs.report-test-results }}", cdWf.Jobs["ci"].With[input])
 
 	dockerWf, err := workflow.NewBaseWorkflowFromFile(filepath.Join(".github", "workflows", "playwright-docker.yml"))
 	require.NoError(t, err)
@@ -581,21 +581,21 @@ func TestPlaywrightTestObservabilityIsWired(t *testing.T) {
 	require.Less(t, index["testobs-secrets"], index["run-tests"])
 
 	setup := job.Steps[index["testobs"]]
-	require.Equal(t, "inputs.test-observability", setup.If)
+	require.Equal(t, "inputs.report-test-results", setup.If)
 	require.True(t, setup.ContinueOnError, "a missing reporter must never fail the job")
-	require.Equal(t, "grafana/plugin-ci-workflows/actions/internal/plugins/test-observability@main", setup.Uses)
+	require.Equal(t, "grafana/plugin-ci-workflows/actions/internal/plugins/test-results@main", setup.Uses)
 
 	secrets := job.Steps[index["testobs-secrets"]]
-	require.Equal(t, "inputs.test-observability", secrets.If)
+	require.Equal(t, "inputs.report-test-results", secrets.If)
 	require.True(t, secrets.ContinueOnError, "a Vault problem must never fail the job")
 	require.True(t, strings.HasPrefix(secrets.Uses, "grafana/shared-workflows/actions/get-vault-secrets@"))
 	require.Equal(t, map[string]any{"common_secrets": "TESTOBS_TOKEN=plugins/test-observability:write-token"}, secrets.With,
 		"only common secrets, so Vault uses its open role on every ref")
 
 	run := job.Steps[index["run-tests"]]
-	require.Equal(t, "${{ inputs.test-observability && steps.testobs.outputs.reporter-path || '' }}", run.Env["PW_TEST_REPORTER"])
+	require.Equal(t, "${{ inputs.report-test-results && steps.testobs.outputs.reporter-path || '' }}", run.Env["PW_TEST_REPORTER"])
 	require.Equal(t,
-		"${{ inputs.test-observability && steps.testobs-secrets.outcome == 'success' && fromJSON(steps.testobs-secrets.outputs.secrets).TESTOBS_TOKEN || '' }}",
+		"${{ inputs.report-test-results && steps.testobs-secrets.outcome == 'success' && fromJSON(steps.testobs-secrets.outputs.secrets).TESTOBS_TOKEN || '' }}",
 		run.Env["TESTOBS_TOKEN"],
 	)
 	require.Equal(t, "${{ matrix.GRAFANA_IMAGE.NAME }}", run.Env["TESTOBS_GRAFANA_IMAGE"])
