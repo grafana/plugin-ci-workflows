@@ -219,8 +219,8 @@ importers:
         specifier: 10.0.3
         version: 10.0.3(@stylistic/eslint-plugin@6.1.0(eslint@9.39.5(supports-color@8.1.1)))(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(@typescript-eslint/parser@8.74.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint-config-prettier@10.1.9(eslint@9.39.5(supports-color@8.1.1)))(eslint-plugin-jsdoc@65.7.3(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3))(eslint-plugin-react-hooks@7.1.1(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-react@7.37.5(eslint@9.39.5(supports-color@8.1.1)))(eslint@9.39.5(supports-color@8.1.1))(typescript@5.9.3)
       '@grafana/plugin-e2e':
-        specifier: 4.1.1
-        version: 4.1.1(@playwright/test@1.65.2)
+        specifier: 4.2.0
+        version: 4.2.0(@playwright/test@1.65.2)
       '@grafana/tsconfig':
         specifier: 2.2.0
         version: 2.2.0
@@ -799,8 +799,8 @@ packages:
     peerDependencies:
       react: '>=19'
 
-  '@grafana/plugin-e2e@4.1.1':
-    resolution: {integrity: sha512-wKv2dYbfDibBOWlyfBoiyISFeMtCZFnump5OUjkSe1hFvkKyqZ3f7RW3YJBhsZl7ypctEFm0o6DPUME+EYgmiw==}
+  '@grafana/plugin-e2e@4.2.0':
+    resolution: {integrity: sha512-oXCobICa4QfU+3MBBAMj1bbItHwb6ueUIIfqg87VRtoJmtGRxgDl65xG5dtX7pKNsohqB9H8RqwRp10LOpp8xQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@axe-core/playwright': ^4.11.1
@@ -5696,7 +5696,7 @@ snapshots:
       - tsrs
       - typescript
 
-  '@grafana/plugin-e2e@4.1.1(@playwright/test@1.65.2)':
+  '@grafana/plugin-e2e@4.2.0(@playwright/test@1.65.2)':
     dependencies:
       '@playwright/test': 1.65.2
       yaml: 2.9.1
