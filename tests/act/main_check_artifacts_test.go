@@ -7,8 +7,10 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -69,6 +71,7 @@ func TestCheckArtifacts(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
 		zips          string
+		allowUnsigned bool
 		expectSuccess bool
 		expOutput     string
 	}{
@@ -80,13 +83,17 @@ func TestCheckArtifacts(t *testing.T) {
 		{name: "wrong plugin ID folder", zips: jsonURLs("wrong-plugin-id.zip"), expOutput: "Folder '" + pluginID + "' not found"},
 		{name: "one invalid among valid", zips: jsonURLs("signed.zip", "unsigned.zip", "signed.zip"), expOutput: "Completed with 1 failures"},
 		{name: "download not a ZIP", zips: jsonURLs("does-not-exist.zip"), expOutput: "Failed to extract"},
+		{name: "missing MANIFEST.txt with allow-unsigned", zips: jsonURLs("unsigned.zip"), allowUnsigned: true, expectSuccess: true},
+		{name: "missing plugin.json with allow-unsigned", zips: jsonURLs("no-plugin-json.zip"), allowUnsigned: true, expOutput: "plugin.json missing or empty"},
 		{name: "empty array", zips: "[]", expOutput: "No ZIP URLs to validate"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 
 			script := filepath.Join("actions", "internal", "plugins", "publish", "check-artifacts", "check-artifacts.sh")
-			out, err := exec.Command("bash", script, tc.zips, pluginID).CombinedOutput()
+			cmd := exec.Command("bash", script, tc.zips, pluginID)
+			cmd.Env = append(os.Environ(), "ALLOW_UNSIGNED="+strconv.FormatBool(tc.allowUnsigned))
+			out, err := cmd.CombinedOutput()
 			if tc.expectSuccess {
 				require.NoError(t, err, "output:\n%s", out)
 				require.Contains(t, string(out), "All ZIP files validated successfully")

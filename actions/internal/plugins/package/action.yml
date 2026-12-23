@@ -49,8 +49,7 @@ runs:
         if [ -z "${ACCESS_POLICY_TOKEN}" ]; then
           echo "Warning: No access policy token provided, plugin will not be signed."
           if [ "${ALLOW_UNSIGNED}" != "true" ]; then
-            echo "Error: Packaging unsigned plugins is not allowed."
-            echo "Please provide a Grafana access policy token."
+            echo "::error title=Plugin can't be signed::No signing token for this run (actor: ${GITHUB_ACTOR}, event: ${GITHUB_EVENT_NAME}). Runs by bots that plugin-ci-workflows doesn't trust can't sign. Update plugin-ci-workflows if the bot was added in a later version, or set 'allow-unsigned: true' to build the plugin unsigned."
             exit 1
           fi
         fi

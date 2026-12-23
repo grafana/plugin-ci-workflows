@@ -116,6 +116,7 @@ type WorkflowInputs struct {
 
 	RunTruffleHog *bool
 
+	Environment        *string
 	AllowUnsigned      *bool
 	Testing            *bool
 	BackendBuildTarget *string
@@ -155,6 +156,7 @@ func SetCIInputs(dst *workflow.Job, inputs WorkflowInputs) {
 
 	workflow.SetJobInput(dst, "run-trufflehog", inputs.RunTruffleHog)
 
+	workflow.SetJobInput(dst, "environment", inputs.Environment)
 	workflow.SetJobInput(dst, "allow-unsigned", inputs.AllowUnsigned)
 	workflow.SetJobInput(dst, "testing", inputs.Testing)
 	workflow.SetJobInput(dst, "backend-build-target", inputs.BackendBuildTarget)

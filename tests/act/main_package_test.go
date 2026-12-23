@@ -267,3 +267,63 @@ func TestPackage(t *testing.T) {
 		})
 	}
 }
+
+// TestPackage_Unsigned tests that a run that can't sign the plugin only packages it
+// when no environment is targeted, or when allow-unsigned is explicitly set.
+func TestPackage_Unsigned(t *testing.T) {
+	t.Parallel()
+
+	const (
+		testAndBuild = "test-and-build"
+		folder       = "simple-frontend"
+	)
+
+	for _, tc := range []struct {
+		name          string
+		environment   string
+		allowUnsigned bool
+		expSuccess    bool
+	}{
+		{name: "no environment", environment: "", expSuccess: true},
+		{name: "none", environment: "none", expSuccess: true},
+		{name: "dev", environment: "dev", expSuccess: false},
+		{name: "dev with allow-unsigned", environment: "dev", allowUnsigned: true, expSuccess: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			runner, err := act.NewRunner(t)
+			require.NoError(t, err)
+
+			wf, err := ci.NewWorkflow(
+				ci.WithWorkflowInputs(ci.WorkflowInputs{
+					PluginDirectory:     workflow.Input(filepath.Join("tests", folder)),
+					DistArtifactsPrefix: workflow.Input(folder + "-"),
+					Environment:         workflow.Input(tc.environment),
+					AllowUnsigned:       workflow.Input(tc.allowUnsigned),
+				}),
+				ci.WithMockedDist(t, "dist/"+folder),
+				ci.WithMockedWorkflowContext(t, ci.Context{IsTrusted: false}),
+				ci.MutateCIWorkflow().With(
+					workflow.WithOnlyOneJob(t, testAndBuild, false),
+					workflow.WithRemoveAllStepsAfter(t, testAndBuild, "universal-zip"),
+				),
+			)
+			require.NoError(t, err)
+
+			r, err := runner.Run(wf, act.NewPushEventPayload("main"))
+			require.NoError(t, err)
+			require.Equal(t, tc.expSuccess, r.Success)
+
+			zip, _ := r.Outputs.Get(testAndBuild, "universal-zip", "zip")
+			require.Equal(t, tc.expSuccess, zip != "", "the ZIP should only be packaged when unsigned plugins are allowed")
+			if !tc.expSuccess {
+				var titles []string
+				for _, a := range r.Annotations {
+					titles = append(titles, a.Title)
+				}
+				require.Contains(t, titles, "Plugin can't be signed")
+			}
+		})
+	}
+}
