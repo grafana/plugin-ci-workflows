@@ -13,5 +13,5 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/spf13/afero v1.16.1
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/mod v0.43.0
+	golang.org/x/mod v0.44.0
 )
