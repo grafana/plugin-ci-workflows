@@ -4019,8 +4019,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-i18next@18.0.3:
-    resolution: {integrity: sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==}
+  react-i18next@18.0.4:
+    resolution: {integrity: sha512-RxdUjIJJXFtPy1V431Nq3C8kyZ00X19QUDMrKio8BvsvzNS+D6AyIe2RdY3QVABf9r56yacqz5rTZq9uxW+dXw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@types/react': '*'
@@ -5687,7 +5687,7 @@ snapshots:
       i18next-pseudo: 2.2.1
       micro-memoize: 5.2.4
       react: 19.3.1
-      react-i18next: 18.0.3(@types/react@19.3.4)(i18next@27.2.15(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
+      react-i18next: 18.0.4(@types/react@19.3.4)(i18next@27.2.15(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3)
     transitivePeerDependencies:
       - '@types/react'
       - '@typescript/native'
@@ -9429,7 +9429,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  react-i18next@18.0.3(@types/react@19.3.4)(i18next@27.2.15(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3):
+  react-i18next@18.0.4(@types/react@19.3.4)(i18next@27.2.15(typescript@5.9.3))(react@19.3.1)(typescript@5.9.3):
     dependencies:
       html-parse-stringify: 4.0.1
       i18next: 27.2.15(typescript@5.9.3)
