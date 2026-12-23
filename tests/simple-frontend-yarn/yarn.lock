@@ -3150,13 +3150,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/use-sync-external-store@npm:^0.0.6":
-  version: 0.0.6
-  resolution: "@types/use-sync-external-store@npm:0.0.6"
-  checksum: 10c0/77c045a98f57488201f678b181cccd042279aff3da34540ad242f893acc52b358bd0a8207a321b8ac09adbcef36e3236944390e2df4fcedb556ce7bb2a88f2a8
-  languageName: node
-  linkType: hard
-
 "@types/yargs-parser@npm:*":
   version: 21.0.3
   resolution: "@types/yargs-parser@npm:21.0.3"
@@ -3402,9 +3395,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@uiw/codemirror-extensions-basic-setup@npm:4.25.14":
-  version: 4.25.14
-  resolution: "@uiw/codemirror-extensions-basic-setup@npm:4.25.14"
+"@uiw/codemirror-extensions-basic-setup@npm:4.25.15":
+  version: 4.25.15
+  resolution: "@uiw/codemirror-extensions-basic-setup@npm:4.25.15"
   dependencies:
     "@codemirror/autocomplete": "npm:^6.0.0"
     "@codemirror/commands": "npm:^6.0.0"
@@ -3421,19 +3414,19 @@ __metadata:
     "@codemirror/search": ">=6.0.0"
     "@codemirror/state": ">=6.0.0"
     "@codemirror/view": ">=6.0.0"
-  checksum: 10c0/9511b7caa1a2c543079205c44e37981da26218670765b224e87a29348fd80531b23ad102999febf48bdcf43f1897784c62cd855da14aa9879209fd874fba75c6
+  checksum: 10c0/b054d722f6cae33531ad3700af368e16e465c845d612826299648c89bc42fc53bd9eb7dec06bba0bb0ae1cfd0928147ff5c28d9d56a00b16d5d0f65326f3c967
   languageName: node
   linkType: hard
 
-"@uiw/react-codemirror@npm:4.25.14, @uiw/react-codemirror@npm:^4.25.9":
-  version: 4.25.14
-  resolution: "@uiw/react-codemirror@npm:4.25.14"
+"@uiw/react-codemirror@npm:4.25.15, @uiw/react-codemirror@npm:^4.25.9":
+  version: 4.25.15
+  resolution: "@uiw/react-codemirror@npm:4.25.15"
   dependencies:
     "@babel/runtime": "npm:^7.18.6"
     "@codemirror/commands": "npm:^6.1.0"
     "@codemirror/state": "npm:^6.1.1"
     "@codemirror/theme-one-dark": "npm:^6.0.0"
-    "@uiw/codemirror-extensions-basic-setup": "npm:4.25.14"
+    "@uiw/codemirror-extensions-basic-setup": "npm:4.25.15"
     codemirror: "npm:^6.0.0"
   peerDependencies:
     "@babel/runtime": ">=7.11.0"
@@ -3443,7 +3436,7 @@ __metadata:
     codemirror: ">=6.0.0"
     react: ">=17.0.0"
     react-dom: ">=17.0.0"
-  checksum: 10c0/67065da46ffe5671a1aba77a97655f28b1972b9398d30b0c738bf6a4c2ab5a0c1d472adfe7c6a56e20c4674719fdf33d678d02fb451912e4aa2266e26a453cfe
+  checksum: 10c0/270eb6a2f086a80a5a71b492b7c96f6d10a2eb975bc2e403df171562f617b64de5473755d7440b35c8104d3e30200325f3e14d81ae29d9874e6d4383b250f107
   languageName: node
   linkType: hard
 
@@ -8708,12 +8701,12 @@ __metadata:
   linkType: hard
 
 "react-codemirror-merge@npm:^4.25.12":
-  version: 4.25.14
-  resolution: "react-codemirror-merge@npm:4.25.14"
+  version: 4.25.15
+  resolution: "react-codemirror-merge@npm:4.25.15"
   dependencies:
     "@babel/runtime": "npm:^7.18.6"
     "@codemirror/merge": "npm:^6.1.2"
-    "@uiw/react-codemirror": "npm:4.25.14"
+    "@uiw/react-codemirror": "npm:4.25.15"
   peerDependencies:
     "@babel/runtime": ">=7.11.0"
     "@codemirror/state": ">=6.0.0"
@@ -8722,7 +8715,7 @@ __metadata:
     codemirror: ">=6.0.0"
     react: ">=16.8.0"
     react-dom: ">=16.8.0"
-  checksum: 10c0/8cb0d6001d26492327d14464454300682f6eb4476d224ad6cb34049788bb6b06da153731960ed3515202b25f6edaefee05e23518532556da64319d4723e086cc
+  checksum: 10c0/234037709611cc774ad67d9cb638fa52a9e31040afd128e6a43a078d755e1d1799215541d72b3d4ca27624eeb3f986ddb26328a56dd4ae3c6aa920d72a9570aa
   languageName: node
   linkType: hard
 
@@ -8868,11 +8861,8 @@ __metadata:
   linkType: hard
 
 "react-redux@npm:^9.2.0":
-  version: 9.3.1
-  resolution: "react-redux@npm:9.3.1"
-  dependencies:
-    "@types/use-sync-external-store": "npm:^0.0.6"
-    use-sync-external-store: "npm:^1.4.0"
+  version: 9.3.2
+  resolution: "react-redux@npm:9.3.2"
   peerDependencies:
     "@types/react": ^18.2.25 || ^19
     react: ^18.0 || ^19
@@ -8882,7 +8872,7 @@ __metadata:
       optional: true
     redux:
       optional: true
-  checksum: 10c0/71898ea69fc16447dd0876886ed2572d8f53cf8e92fc96bc477508f686e37f9d8ecfcc6e4e9b8a576c06587c566bd89ce468307e1c32befaddc46acc8d1221b4
+  checksum: 10c0/095695d3488bc0529577d2b452bfe45c96b9fd52dbcad74998ff88995fd6b49ad75337dcaf4e8bbc011a48389e32dbd099ab5fb017c20a149195b08111c5bee4
   languageName: node
   linkType: hard
 
@@ -10739,7 +10729,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-sync-external-store@npm:^1.4.0, use-sync-external-store@npm:^1.6.0":
+"use-sync-external-store@npm:^1.6.0":
   version: 1.7.0
   resolution: "use-sync-external-store@npm:1.7.0"
   peerDependencies:
