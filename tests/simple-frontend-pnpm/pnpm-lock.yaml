@@ -312,11 +312,11 @@ importers:
         specifier: 1.0.6
         version: 1.0.6
       sass:
-        specifier: 1.109.0
-        version: 1.109.0
+        specifier: 2.2.0
+        version: 2.2.0
       sass-loader:
         specifier: 17.2.0
-        version: 17.2.0(sass@1.109.0)(webpack@5.114.1)
+        version: 17.2.0(sass@2.2.0)(webpack@5.114.1)
       semver:
         specifier: 7.8.6
         version: 7.8.6
@@ -4235,8 +4235,8 @@ packages:
       webpack:
         optional: true
 
-  sass@1.109.0:
-    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+  sass@2.2.0:
+    resolution: {integrity: sha512-+siJGE7GCLFbsU2n1E0QsqE0qwCqDRFTkCV12yfjTvHGT5i/n5GRYQia+IdbSQgKmAi6kxiZbd9ePPKqPA2RkA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -9692,12 +9692,12 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@17.2.0(sass@1.109.0)(webpack@5.114.1):
+  sass-loader@17.2.0(sass@2.2.0)(webpack@5.114.1):
     optionalDependencies:
-      sass: 1.109.0
+      sass: 2.2.0
       webpack: 5.114.1(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@7.3.3)
 
-  sass@1.109.0:
+  sass@2.2.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.2.1
