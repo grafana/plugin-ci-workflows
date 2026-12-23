@@ -1347,7 +1347,7 @@ jobs:
         shell: bash
 
       - name: Upload GCS release artifact (tag)
-        uses: google-github-actions/upload-cloud-storage@6397bd7208e18d13ba2619ee21b9873edc94427a # v3.0.0
+        uses: google-github-actions/upload-cloud-storage@7098b6aca19d2b43620ba38a5c29b610ac159702 # v4.0.0
         with:
           path: /tmp/dist-artifacts
           glob: ${{ steps.paths.outputs.gcs_upload_glob }}
@@ -1359,7 +1359,7 @@ jobs:
 
       - name: Upload GCS release artifact (latest)
         if: ${{ inputs.upload-gcs-latest || needs.setup.outputs.is-release-reference == 'true' }}
-        uses: google-github-actions/upload-cloud-storage@6397bd7208e18d13ba2619ee21b9873edc94427a # v3.0.0
+        uses: google-github-actions/upload-cloud-storage@7098b6aca19d2b43620ba38a5c29b610ac159702 # v4.0.0
         with:
           path: /tmp/dist-artifacts-latest
           glob: ${{ steps.paths.outputs.gcs_upload_glob_latest }}
@@ -1371,7 +1371,7 @@ jobs:
 
       - name: Upload GCS release artifacts (latest, any)
         if: ${{ (inputs.upload-gcs-latest || needs.setup.outputs.is-release-reference == 'true') && matrix.platform == 'any' }}
-        uses: google-github-actions/upload-cloud-storage@6397bd7208e18d13ba2619ee21b9873edc94427a # v3.0.0
+        uses: google-github-actions/upload-cloud-storage@7098b6aca19d2b43620ba38a5c29b610ac159702 # v4.0.0
         with:
           path: /tmp/dist-artifacts-latest/${{ fromJSON(needs.ci.outputs.plugin).id }}-latest.zip
           destination: "${{ steps.paths.outputs.gcs_artifacts_release_path_latest }}"
