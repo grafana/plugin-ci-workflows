@@ -113,7 +113,8 @@ on:
         default: false
       allow-unsigned:
         description: |
-          Allow to publish unsigned plugins.
+          Allow unsigned plugins to be published, in any environment.
+          By default, the workflow fails if the plugin can't be signed.
         type: boolean
         required: false
         default: false
@@ -1127,6 +1128,7 @@ jobs:
           zips: ${{ needs.upload-to-gcs-release.outputs.gcs-zip-urls }}
           plugin-id: ${{ fromJSON(needs.ci.outputs.plugin).id }}
           gcs-access-token: ${{ steps.gcloud-private-artifacts.outputs.access_token }}
+          allow-unsigned: ${{ inputs.allow-unsigned }}
 
       - name: Publish to catalog
         uses: grafana/plugin-ci-workflows/actions/plugins/publish/publish@main

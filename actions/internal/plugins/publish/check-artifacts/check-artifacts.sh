@@ -35,8 +35,11 @@ validate_plugin_zip() {
 
     # Check if MANIFEST.txt exists and is non-empty
     if [[ ! -f "$temp_dir/$plugin_id/MANIFEST.txt" ]] || [[ ! -s "$temp_dir/$plugin_id/MANIFEST.txt" ]]; then
-        echo "ERROR: MANIFEST.txt missing or empty in $zip_url"
-        return 1
+        if [[ "${ALLOW_UNSIGNED:-false}" != "true" ]]; then
+            echo "ERROR: MANIFEST.txt missing or empty in $zip_url"
+            return 1
+        fi
+        echo "WARNING: $zip_url is not signed, continuing because allow-unsigned is true"
     fi
 
     # Check if plugin.json exists and is non-empty

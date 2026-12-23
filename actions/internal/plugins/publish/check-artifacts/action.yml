@@ -16,6 +16,11 @@ inputs:
       Needed for ZIPs in a private bucket.
     required: false
     default: ""
+  allow-unsigned:
+    description: |
+      If true, accept ZIP file(s) without a MANIFEST.txt.
+    required: false
+    default: "false"
 
 runs:
   using: composite
@@ -27,4 +32,5 @@ runs:
         ZIPS: ${{ inputs.zips }}
         PLUGIN_ID: ${{ inputs.plugin-id }}
         GCS_ACCESS_TOKEN: ${{ inputs.gcs-access-token }}
+        ALLOW_UNSIGNED: ${{ inputs.allow-unsigned }}
       shell: bash
