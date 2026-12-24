@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.3](https://github.com/grafana/plugin-ci-workflows/compare/plugins-release-please/v2.0.2...plugins-release-please/v2.0.3) (2026-12-24)
+
+
+### 🔧 Chores
+
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([#1496](https://github.com/grafana/plugin-ci-workflows/issues/1496)) ([5df29d8](https://github.com/grafana/plugin-ci-workflows/commit/5df29d8dc6c29717d9f2fd61f0eb84d5f24be0ea))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#1512](https://github.com/grafana/plugin-ci-workflows/issues/1512)) ([7c8793e](https://github.com/grafana/plugin-ci-workflows/commit/7c8793e6b8a49139e755784b0165d5528d39196f))
+* **deps:** update grafana/shared-workflows/create-github-app-token action to v1.0 ([#1086](https://github.com/grafana/plugin-ci-workflows/issues/1086)) ([d29e4f7](https://github.com/grafana/plugin-ci-workflows/commit/d29e4f74f644dde21b5681045c0f68035d6ecfa5))
+
 ## [2.0.2](https://github.com/grafana/plugin-ci-workflows/compare/plugins-release-please/v2.0.1...plugins-release-please/v2.0.2) (2026-08-19)
 
 
