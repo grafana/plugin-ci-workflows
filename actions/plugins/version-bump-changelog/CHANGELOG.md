@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/grafana/plugin-ci-workflows/compare/plugins-version-bump-changelog/v2.0.0...plugins-version-bump-changelog/v2.0.1) (2026-12-24)
+
+
+### 🔧 Chores
+
+* **deps:** update grafana/shared-workflows/create-github-app-token action to v1.0 ([#1086](https://github.com/grafana/plugin-ci-workflows/issues/1086)) ([d29e4f7](https://github.com/grafana/plugin-ci-workflows/commit/d29e4f74f644dde21b5681045c0f68035d6ecfa5))
+
 ## [2.0.0](https://github.com/grafana/plugin-ci-workflows/compare/plugins-version-bump-changelog/v1.1.0...plugins-version-bump-changelog/v2.0.0) (2026-05-20)
 
 
