@@ -39,6 +39,9 @@ jobs:
           actionlint -color
         shell: bash
 
+      - name: Test Playwright report preparation
+        run: python3 -B -m unittest discover -s tests/playwright-reports
+
   lint:
     name: Lint ${{ matrix.directory }}
     runs-on: ubuntu-arm64-small

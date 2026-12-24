@@ -26,6 +26,45 @@ Start with [examples of how this workflows can be used](https://github.com/grafa
 ### 2. Extra CI helpers
 Can be [found here](https://github.com/grafana/plugin-ci-workflows/tree/main/examples/extra)
 
+### Publish Playwright reports
+
+Grafana plugin repositories can publish their E2E reports to the private
+`grafana-e2e-test-artifacts` bucket. Enable `upload-playwright-artifacts: true`
+on your existing CI or CD job, then add this sibling under `jobs`. Set `needs`
+to the job that produces your artifacts.
+
+```yaml
+  publish-playwright-reports:
+    needs: ci
+    if: ${{ !cancelled() && (needs.ci.result == 'success' || needs.ci.result == 'failure') }}
+    uses: grafana/plugin-ci-workflows/.github/workflows/playwright-publish-reports.yml@main
+    permissions:
+      actions: read
+      id-token: write
+      pull-requests: write
+```
+
+Use `@main` for the pilot, or pin the workflow to a protected
+`ci-cd-workflows/vX.Y.Z` release containing the publisher. These refs match
+the Google workload identity binding. A custom test job can also upload a ZIP
+artifact using `actions/upload-artifact` on its HTML report **directory**.
+Use the name `playwright-report-<matrix-label>-${{ github.run_id }}`, with
+`index.html` at the artifact root and its assets alongside it. Give each
+matrix leg a unique label using letters, digits, dots, underscores, plus or minus.
+
+The publisher links the available artifacts in the job summary, including
+reports from failed tests. On eligible same-repository PRs it also updates one
+comment. Pushes and schedules on the default branch publish to the summary.
+Fork PRs, unsupported events and bots outside the CI allowlist skip publishing.
+Test status comes from the test jobs. An upload or comment failure is recorded
+in the publisher job summary.
+
+Anyone with Grafana Workspace read access to the bucket can view the reports,
+including screenshots, videos and traces. Review what your tests capture
+before enabling this. The bucket has a 30-day deletion lifecycle.
+For rollout, verify a failed report opens from the PR, its screenshot and trace
+load after Grafana sign-in, and an external account cannot access its assets.
+
 ## 📖 Documentation
 
 - **EngHub Documentation**: [Plugins CI GitHub Actions](https://enghub.grafana-ops.net/docs/default/component/grafana-plugins-platform/plugins-ci-github-actions/010-plugins-ci-github-actions)
