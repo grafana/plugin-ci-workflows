@@ -140,6 +140,11 @@ on:
         type: string
         required: false
         default: chromium
+      report-test-results:
+        description: Send Playwright test results (pass, fail and retries per test) to a Grafana Labs Grafana Cloud stack, to track flaky tests across plugins.
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -623,11 +628,33 @@ jobs:
         env:
           DOCKER_COMPOSE_FILE: ${{ inputs.docker-compose-file }}
 
+      - name: Set up test results reporter
+        if: inputs.report-test-results
+        id: testobs
+        continue-on-error: true
+        uses: grafana/plugin-ci-workflows/actions/internal/plugins/test-results@main
+
+      # Common secrets only, so Vault uses its open role, which works on every ref. A failure must never fail the job.
+      - name: Get test results token
+        if: inputs.report-test-results
+        id: testobs-secrets
+        continue-on-error: true
+        timeout-minutes: 1
+        uses: grafana/shared-workflows/actions/get-vault-secrets@9db747257befb42b5a69e806d2eb3f722110e0e0 # get-vault-secrets/v2.2.1
+        with:
+          common_secrets: TESTOBS_TOKEN=plugins/test-observability:write-token
+
       - name: Run Playwright tests
         id: run-tests
         run: ${{ steps.setup.outputs.node-package-manager-exec-local-cmd }} playwright test --config "${PLAYWRIGHT_CONFIG}"
         env:
           PLAYWRIGHT_CONFIG: ${{ inputs.playwright-config }}
+          PW_TEST_REPORTER: ${{ inputs.report-test-results && steps.testobs.outputs.reporter-path || '' }}
+          TESTOBS_TOKEN: ${{ inputs.report-test-results && steps.testobs-secrets.outcome == 'success' && fromJSON(steps.testobs-secrets.outputs.secrets).TESTOBS_TOKEN || '' }}
+          TESTOBS_OTLP_ENDPOINT: https://otlp-gateway-dev-us-east-0.grafana-dev.net/otlp
+          TESTOBS_INSTANCE_ID: "71159"
+          TESTOBS_GRAFANA_IMAGE: ${{ matrix.GRAFANA_IMAGE.NAME }}
+          TESTOBS_GRAFANA_VERSION: ${{ matrix.GRAFANA_IMAGE.VERSION }}
         working-directory: ${{ inputs.plugin-directory }}
 
       - name: Upload artifacts
