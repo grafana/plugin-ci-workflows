@@ -2435,8 +2435,8 @@ packages:
   dompurify@3.5.2:
     resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
-  downshift@9.7.3:
-    resolution: {integrity: sha512-xxwz+YQ1uvKRtsEcJfoqyMmUgecGbzy0cOhjN8uuz1edwttBU2elgHc4zIFi1vZCFBHxs/oqlnDrpPO7jyfrJw==}
+  downshift@9.7.4:
+    resolution: {integrity: sha512-avGRq8u6JqVp9QxCxcmoKhLJAe6cbcSZKwoHhMqbc/wesDohskVwFPsGVjLTiJLLmRm5al8utFSWPkZDVPkwbQ==}
     peerDependencies:
       react: '>=16.12.0'
 
@@ -5751,7 +5751,7 @@ snapshots:
       calculate-size: 1.1.1
       clsx: 2.1.1
       date-fns: 4.4.0
-      downshift: 9.7.3(react@19.3.1)
+      downshift: 9.7.4(react@19.3.1)
       hoist-non-react-statics: 3.3.2
       immutable: 5.2.1
       is-hotkey: 0.2.1
@@ -5838,7 +5838,7 @@ snapshots:
       calculate-size: 1.1.1
       clsx: 2.1.1
       date-fns: 4.4.0
-      downshift: 9.7.3(react@19.3.1)
+      downshift: 9.7.4(react@19.3.1)
       hoist-non-react-statics: 3.3.2
       immutable: 5.2.1
       is-hotkey: 0.2.1
@@ -7615,7 +7615,7 @@ snapshots:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
-  downshift@9.7.3(react@19.3.1):
+  downshift@9.7.4(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.20
       compute-scroll-into-view: 3.2.2
