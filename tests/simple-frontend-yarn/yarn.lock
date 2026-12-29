@@ -2638,10 +2638,10 @@ __metadata:
   linkType: hard
 
 "@react-hookz/web@npm:^26.0.0":
-  version: 26.1.0
-  resolution: "@react-hookz/web@npm:26.1.0"
+  version: 26.1.1
+  resolution: "@react-hookz/web@npm:26.1.1"
   dependencies:
-    "@ver0/deep-equal": "npm:^2.0.1"
+    "@ver0/deep-equal": "npm:^2.1.2"
   peerDependencies:
     js-cookie: ^3.0.5
     react: ^16.8 || ^17 || ^18 || ^19
@@ -2649,7 +2649,7 @@ __metadata:
   peerDependenciesMeta:
     js-cookie:
       optional: true
-  checksum: 10c0/3f8ff4c6d058930b30a2eb25085eb502d2dbe83502627e289893bda63580449d2448c53714d143f9f83810426fcfdc487b1d390bf11f45511ce4cd65f6e9f52b
+  checksum: 10c0/2b3f793f183c1494323f59507392d4813863557581b73e7c1370268ad0153115ee3bd3b486ca23c8426071c26a6f8b38faaa84a1aa0c8335e496c3aa714bea1b
   languageName: node
   linkType: hard
 
@@ -3592,7 +3592,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ver0/deep-equal@npm:^2.0.1":
+"@ver0/deep-equal@npm:^2.1.2":
   version: 2.1.2
   resolution: "@ver0/deep-equal@npm:2.1.2"
   checksum: 10c0/a82b8f31a0602ce59cb8de09c9ab199f9b2c5b462000ce6a31aede410e8024df5be31a886b2f734534868652e5a27110a27c89e245d98fcb6751fac28370ad3c
@@ -3851,13 +3851,13 @@ __metadata:
   linkType: hard
 
 "ajv-keywords@npm:^5.1.0":
-  version: 5.1.0
-  resolution: "ajv-keywords@npm:5.1.0"
+  version: 5.2.0
+  resolution: "ajv-keywords@npm:5.2.0"
   dependencies:
     fast-deep-equal: "npm:^3.1.3"
   peerDependencies:
     ajv: ^8.8.2
-  checksum: 10c0/18bec51f0171b83123ba1d8883c126e60c6f420cef885250898bf77a8d3e65e3bfb9e8564f497e30bdbe762a83e0d144a36931328616a973ee669dc74d4a9590
+  checksum: 10c0/1bae9a4b4aad71287aa25f9acae1eedaca134fb0c3fd2cc04be18548a9b67271ec1216fddcb66f038bbd9cfedf791ed72dbda4d86eed680f7d603240392e8d61
   languageName: node
   linkType: hard
 
@@ -5008,8 +5008,8 @@ __metadata:
   linkType: hard
 
 "downshift@npm:^9.0.6":
-  version: 9.6.0
-  resolution: "downshift@npm:9.6.0"
+  version: 9.7.1
+  resolution: "downshift@npm:9.7.1"
   dependencies:
     "@babel/runtime": "npm:^7.28.6"
     compute-scroll-into-view: "npm:^3.1.1"
@@ -5018,7 +5018,7 @@ __metadata:
     tslib: "npm:^2.8.1"
   peerDependencies:
     react: ">=16.12.0"
-  checksum: 10c0/8765e7a3b5f42ab39827fcba7a8ae39af1d8eeceab4dd2a2b4f30786aae4b3159a6ee3307b12002d907de7c722ca7d7c689eb9e13f5f98f6ab0f343754543cc4
+  checksum: 10c0/a6f1e41f9a9b9ae18d22705b191c2a2c2a27fe3da6a30f0052d7c656dde5d8a7befa81b54e1dac3b155a4e23823b46aabe99f997c53f42033e52b47f05f22ee3
   languageName: node
   linkType: hard
 
@@ -6230,9 +6230,9 @@ __metadata:
   linkType: hard
 
 "html-entities@npm:^2.6.0":
-  version: 2.6.1
-  resolution: "html-entities@npm:2.6.1"
-  checksum: 10c0/390512fc7ce59bb744b7432d0cc5ad845aa72d9e395604e159bdb18cf3e457ecffc2d9c0c5fba6bf48363e9bd1c19f00482039a58679899a4962766fad474e4c
+  version: 2.6.2
+  resolution: "html-entities@npm:2.6.2"
+  checksum: 10c0/0401514efc7e18e2df75474ef76844148ffb103e31b72eba6e1f7965fcc56ee4a0a2dae1bf6789689a3580f3ad79769dedb32b06d2285424c2e012bf5394fc08
   languageName: node
   linkType: hard
 
@@ -7633,9 +7633,9 @@ __metadata:
   linkType: hard
 
 "lru-cache@npm:^11.0.0, lru-cache@npm:^11.2.2":
-  version: 11.6.6
-  resolution: "lru-cache@npm:11.6.6"
-  checksum: 10c0/b81a341c6b556f505ad8376789416b93c33aba618ad9f8dbfd8d1516ec8f800f3221bb5d2cbb5103daf8ddc8573302d30f1ac8f5e1a5862078b7df0c98db9a04
+  version: 11.6.8
+  resolution: "lru-cache@npm:11.6.8"
+  checksum: 10c0/f425b8dd4f91c43985da6e0cb35bb55ff15fde73b56080302b252955b88520d2e03b25d2d662c328f047f88e2e71d2ecf50d980eb8aeb8141f8255285f6f59e6
   languageName: node
   linkType: hard
 
