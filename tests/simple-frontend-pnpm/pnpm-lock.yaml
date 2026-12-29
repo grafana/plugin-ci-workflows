@@ -1949,8 +1949,8 @@ packages:
   ajv@6.15.1:
     resolution: {integrity: sha512-mKs4JNcB+u0Oc33E0AWfBgLCy4SCWKhJHBgpwxem9SwAR4x7AOPWdz/3qhAOQdyNMDMgyE6TttQD7uacwzYj3w==}
 
-  ajv@8.20.0:
-    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+  ajv@8.21.0:
+    resolution: {integrity: sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA==}
 
   ansi-escapes@4.3.2:
     resolution: {integrity: sha512-gKXj5ALrKWQLsYG9jlTRmR/xKluxHV+Z9QEwNIgCfM1/uwPMCuzVVnh5mwTd+OuBZcwSIMbqssNWRm1lE51QaQ==}
@@ -2435,8 +2435,8 @@ packages:
   dompurify@3.5.2:
     resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
-  downshift@9.7.4:
-    resolution: {integrity: sha512-avGRq8u6JqVp9QxCxcmoKhLJAe6cbcSZKwoHhMqbc/wesDohskVwFPsGVjLTiJLLmRm5al8utFSWPkZDVPkwbQ==}
+  downshift@9.7.5:
+    resolution: {integrity: sha512-vdA/kAogbEHRzy0oNEYBCGiMMMURRq6aU8HdEB0OhNAAbJaC5nYNM01PB9T3bgvzZcYfmR7YOhhBIkHTbMF/SA==}
     peerDependencies:
       react: '>=16.12.0'
 
@@ -5751,7 +5751,7 @@ snapshots:
       calculate-size: 1.1.1
       clsx: 2.1.1
       date-fns: 4.4.0
-      downshift: 9.7.4(react@19.3.1)
+      downshift: 9.7.5(react@19.3.1)
       hoist-non-react-statics: 3.3.2
       immutable: 5.2.1
       is-hotkey: 0.2.1
@@ -5838,7 +5838,7 @@ snapshots:
       calculate-size: 1.1.1
       clsx: 2.1.1
       date-fns: 4.4.0
-      downshift: 9.7.4(react@19.3.1)
+      downshift: 9.7.5(react@19.3.1)
       hoist-non-react-statics: 3.3.2
       immutable: 5.2.1
       is-hotkey: 0.2.1
@@ -7079,11 +7079,11 @@ snapshots:
 
   ajv-formats@3.0.1:
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
 
-  ajv-keywords@5.2.0(ajv@8.20.0):
+  ajv-keywords@5.2.0(ajv@8.21.0):
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
       fast-deep-equal: 3.1.5
 
   ajv@6.15.1:
@@ -7093,7 +7093,7 @@ snapshots:
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
 
-  ajv@8.20.0:
+  ajv@8.21.0:
     dependencies:
       fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
@@ -7615,7 +7615,7 @@ snapshots:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
-  downshift@9.7.4(react@19.3.1):
+  downshift@9.7.5(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.20
       compute-scroll-into-view: 3.2.2
@@ -9710,9 +9710,9 @@ snapshots:
   schema-utils@4.8.7(webpack@5.114.4):
     dependencies:
       '@types/json-schema': 7.0.15
-      ajv: 8.20.0
+      ajv: 8.21.0
       ajv-formats: 3.0.1
-      ajv-keywords: 5.2.0(ajv@8.20.0)
+      ajv-keywords: 5.2.0(ajv@8.21.0)
     optionalDependencies:
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
 
