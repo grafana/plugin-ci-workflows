@@ -3393,9 +3393,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@uiw/codemirror-extensions-basic-setup@npm:4.25.15":
-  version: 4.25.15
-  resolution: "@uiw/codemirror-extensions-basic-setup@npm:4.25.15"
+"@uiw/codemirror-extensions-basic-setup@npm:4.25.16":
+  version: 4.25.16
+  resolution: "@uiw/codemirror-extensions-basic-setup@npm:4.25.16"
   dependencies:
     "@codemirror/autocomplete": "npm:^6.0.0"
     "@codemirror/commands": "npm:^6.0.0"
@@ -3412,19 +3412,19 @@ __metadata:
     "@codemirror/search": ">=6.0.0"
     "@codemirror/state": ">=6.0.0"
     "@codemirror/view": ">=6.0.0"
-  checksum: 10c0/b054d722f6cae33531ad3700af368e16e465c845d612826299648c89bc42fc53bd9eb7dec06bba0bb0ae1cfd0928147ff5c28d9d56a00b16d5d0f65326f3c967
+  checksum: 10c0/5bb1df5c3ff0da7601bada43abb1922462d4a9b0aa703f9c0c714c13100652646a225baf7d1e453ed0924d29f83e40b86f83cf551062a06bf55e7366c9d6da8d
   languageName: node
   linkType: hard
 
-"@uiw/react-codemirror@npm:4.25.15, @uiw/react-codemirror@npm:^4.25.9":
-  version: 4.25.15
-  resolution: "@uiw/react-codemirror@npm:4.25.15"
+"@uiw/react-codemirror@npm:4.25.16, @uiw/react-codemirror@npm:^4.25.9":
+  version: 4.25.16
+  resolution: "@uiw/react-codemirror@npm:4.25.16"
   dependencies:
     "@babel/runtime": "npm:^7.18.6"
     "@codemirror/commands": "npm:^6.1.0"
     "@codemirror/state": "npm:^6.1.1"
     "@codemirror/theme-one-dark": "npm:^6.0.0"
-    "@uiw/codemirror-extensions-basic-setup": "npm:4.25.15"
+    "@uiw/codemirror-extensions-basic-setup": "npm:4.25.16"
     codemirror: "npm:^6.0.0"
   peerDependencies:
     "@babel/runtime": ">=7.11.0"
@@ -3434,7 +3434,7 @@ __metadata:
     codemirror: ">=6.0.0"
     react: ">=17.0.0"
     react-dom: ">=17.0.0"
-  checksum: 10c0/270eb6a2f086a80a5a71b492b7c96f6d10a2eb975bc2e403df171562f617b64de5473755d7440b35c8104d3e30200325f3e14d81ae29d9874e6d4383b250f107
+  checksum: 10c0/ef821d2b4ba0f8eeaaee65025586008f1d0bfb2fe351ab272323707822952fe49c699c89face30aba3d0a06401ea6b040f229e885151df303bbc63147efb6c78
   languageName: node
   linkType: hard
 
@@ -6230,9 +6230,9 @@ __metadata:
   linkType: hard
 
 "html-entities@npm:^2.6.0":
-  version: 2.6.2
-  resolution: "html-entities@npm:2.6.2"
-  checksum: 10c0/0401514efc7e18e2df75474ef76844148ffb103e31b72eba6e1f7965fcc56ee4a0a2dae1bf6789689a3580f3ad79769dedb32b06d2285424c2e012bf5394fc08
+  version: 2.6.3
+  resolution: "html-entities@npm:2.6.3"
+  checksum: 10c0/803b3330a03602ab8e9f2af3bbcc05e2e11c26709905d2b240d189c3ee1140c64cab52322bd4a194cb4c24f05c891deee18eec18919ea143a579a9d3ac5ef208
   languageName: node
   linkType: hard
 
@@ -7395,11 +7395,11 @@ __metadata:
   linkType: hard
 
 "jsdoc-type-pratt-parser@npm:~9.5.1":
-  version: 9.5.1
-  resolution: "jsdoc-type-pratt-parser@npm:9.5.1"
+  version: 9.5.2
+  resolution: "jsdoc-type-pratt-parser@npm:9.5.2"
   dependencies:
     "@types/estree": "npm:^1.0.9"
-  checksum: 10c0/72e1add2ee5fd91b171334baac7b12133aa7d2ab18ac6d8152f59df8733833c108ae5209e7731b33db58b2436aa18222059fcefd4c244898696fb8a2b97fe240
+  checksum: 10c0/63f69c7fc6db49752256b3e9c3145f5d8d7b33c7038b142b5c5cce73a51717ea7ae48fe8a1dccfeb41111d0b9057d118535c6e1d0ecb4764518a4e3a27b5a454
   languageName: node
   linkType: hard
 
@@ -8692,12 +8692,12 @@ __metadata:
   linkType: hard
 
 "react-codemirror-merge@npm:^4.25.12":
-  version: 4.25.15
-  resolution: "react-codemirror-merge@npm:4.25.15"
+  version: 4.25.16
+  resolution: "react-codemirror-merge@npm:4.25.16"
   dependencies:
     "@babel/runtime": "npm:^7.18.6"
     "@codemirror/merge": "npm:^6.1.2"
-    "@uiw/react-codemirror": "npm:4.25.15"
+    "@uiw/react-codemirror": "npm:4.25.16"
   peerDependencies:
     "@babel/runtime": ">=7.11.0"
     "@codemirror/state": ">=6.0.0"
@@ -8706,7 +8706,7 @@ __metadata:
     codemirror: ">=6.0.0"
     react: ">=16.8.0"
     react-dom: ">=16.8.0"
-  checksum: 10c0/234037709611cc774ad67d9cb638fa52a9e31040afd128e6a43a078d755e1d1799215541d72b3d4ca27624eeb3f986ddb26328a56dd4ae3c6aa920d72a9570aa
+  checksum: 10c0/3e45406086a4dbdd5e7ec3341164b58d03980c2aa46fc12b5e443963288be050297de5d609590cd5509454fbfb17d97dbdf42179336eb7c984a331995c2ca700
   languageName: node
   linkType: hard
 
