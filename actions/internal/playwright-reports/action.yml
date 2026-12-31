@@ -1,0 +1,60 @@
+name: Publish Playwright artifacts
+description: Validate Playwright reports from this workflow run and publish them to the Grafana reports bucket.
+outputs:
+  reports:
+    description: Markdown links to the successfully uploaded reports.
+    value: ${{ steps.links.outputs.reports }}
+runs:
+  using: composite
+  steps:
+    - name: Prepare current run's reports
+      id: prepare
+      shell: bash
+      run: |
+        # Bound ZIP parser memory as well as the on-disk limits enforced before extraction.
+        ulimit -v 1048576
+        python3 -I "${ACTION_PATH}/prepare.py"
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        GH_TOKEN: ${{ github.token }}
+
+    - name: Authenticate to the reports bucket
+      if: steps.prepare.outputs.directory != ''
+      uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      with:
+        project_id: grafanalabs-workload-identity
+        workload_identity_provider: projects/304398677251/locations/global/workloadIdentityPools/github/providers/github-provider
+        service_account: github-e2e-test-artifacts@grafanalabs-workload-identity.iam.gserviceaccount.com
+
+    - name: Upload validated report files
+      id: upload
+      if: steps.prepare.outputs.directory != ''
+      uses: google-github-actions/upload-cloud-storage@6397bd7208e18d13ba2619ee21b9873edc94427a # v3.0.0
+      with:
+        path: ${{ steps.prepare.outputs.directory }}
+        destination: grafana-e2e-test-artifacts/${{ github.repository }}/${{ github.run_id }}/${{ github.run_attempt }}
+        parent: false
+        # The bucket uses uniform access. Whitespace overrides the action's default ACL.
+        predefinedAcl: ' '
+        gzip: false
+        resumable: false
+        process_gcloudignore: false
+
+    - name: Record published links
+      if: steps.prepare.outputs.directory != ''
+      id: links
+      shell: bash
+      run: |
+        if [[ "${UPLOADED}" != 'true' ]]; then
+          echo '::error::The upload action returned no object names.'
+          exit 1
+        fi
+        cat "${LINKS}" >> "${GITHUB_STEP_SUMMARY}"
+        {
+          echo 'reports<<END_REPORT_LINKS'
+          cat "${LINKS}"
+          echo 'END_REPORT_LINKS'
+        } >> "${GITHUB_OUTPUT}"
+      env:
+        LINKS: ${{ steps.prepare.outputs.links }}
+        UPLOADED: ${{ steps.upload.outputs.uploaded != '' }}
