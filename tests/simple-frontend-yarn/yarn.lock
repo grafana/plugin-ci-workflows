@@ -901,15 +901,15 @@ __metadata:
   linkType: hard
 
 "@es-joy/jsdoccomment@npm:^1.2.14, @es-joy/jsdoccomment@npm:~1.2.13":
-  version: 1.2.14
-  resolution: "@es-joy/jsdoccomment@npm:1.2.14"
+  version: 1.2.15
+  resolution: "@es-joy/jsdoccomment@npm:1.2.15"
   dependencies:
     "@types/estree": "npm:^1.0.11"
     "@typescript-eslint/types": "npm:^8.74.0"
     comment-parser: "npm:1.4.11"
     esquery: "npm:^1.7.0"
     jsdoc-type-pratt-parser: "npm:~9.5.1"
-  checksum: 10c0/e09fda5f7a87927ce4488ce0878d0a8ee34185f9949db7e3eb4c1357a8dcf8d319f7af798e86f952dd56935083c367e2a5705133931cb84f3da6e1fad38bf6a8
+  checksum: 10c0/abc658ede1a77fcfbe9f4816031c6eead5cef81741ab394dd6820dae6d16388aa8ec477897461da73aa323fcd83682c136457368125b2791881f099f37894c2f
   languageName: node
   linkType: hard
 
@@ -2638,8 +2638,8 @@ __metadata:
   linkType: hard
 
 "@react-hookz/web@npm:^26.0.0":
-  version: 26.1.1
-  resolution: "@react-hookz/web@npm:26.1.1"
+  version: 26.1.4
+  resolution: "@react-hookz/web@npm:26.1.4"
   dependencies:
     "@ver0/deep-equal": "npm:^2.1.2"
   peerDependencies:
@@ -2649,7 +2649,7 @@ __metadata:
   peerDependenciesMeta:
     js-cookie:
       optional: true
-  checksum: 10c0/2b3f793f183c1494323f59507392d4813863557581b73e7c1370268ad0153115ee3bd3b486ca23c8426071c26a6f8b38faaa84a1aa0c8335e496c3aa714bea1b
+  checksum: 10c0/282fd2657f0ba45163bf89df828b173dda7ad954a398713d12091f7bb43bf9d1d63d178d2588be218a6e43bf9f21e7d625e5dbd948356fc7d3c2850348d73a36
   languageName: node
   linkType: hard
 
@@ -7821,8 +7821,8 @@ __metadata:
   linkType: hard
 
 "minimizer-webpack-plugin@npm:^5.16.1":
-  version: 5.16.2
-  resolution: "minimizer-webpack-plugin@npm:5.16.2"
+  version: 5.16.3
+  resolution: "minimizer-webpack-plugin@npm:5.16.3"
   dependencies:
     jest-worker: "npm:^27.4.5"
     schema-utils: "npm:^4.8.5"
@@ -7862,7 +7862,7 @@ __metadata:
       optional: true
     uglify-js:
       optional: true
-  checksum: 10c0/bfa90a55ab47a206a86a1f80c606c71d7f7a55b54b3ea2c303a2ea80089a3e828a9000b93ba02c3c1aa37940477d6a4e1df293899b31ac8adcf12bb16021044c
+  checksum: 10c0/96ff3789def475664d3d185ff6c57a482b93e2c403fdf22161306769116aafb532fec4d496926fb3b6aebc1906824b6032765cd715e35404a8a756c80864b217
   languageName: node
   linkType: hard
 
@@ -9385,8 +9385,8 @@ __metadata:
   linkType: hard
 
 "schema-utils@npm:>1.0.0, schema-utils@npm:^4.2.0, schema-utils@npm:^4.3.0, schema-utils@npm:^4.3.3, schema-utils@npm:^4.8.3, schema-utils@npm:^4.8.5, schema-utils@npm:^4.8.7":
-  version: 4.8.7
-  resolution: "schema-utils@npm:4.8.7"
+  version: 4.8.8
+  resolution: "schema-utils@npm:4.8.8"
   dependencies:
     "@types/json-schema": "npm:^7.0.15"
     ajv: "npm:^8.20.0"
@@ -9399,7 +9399,7 @@ __metadata:
       optional: true
   bin:
     schema-utils: bin/schema-utils.js
-  checksum: 10c0/99cc0692636d4266ffa040fd0e3e5000744c8024322c81ed7738122b2b06c0373f776c26e69caaba0234e5dfb0b2439b8ab06c0201a28f759cce4956d461103c
+  checksum: 10c0/5683b8db97f55bc1437a42a1dff0d99d5b4e4d7befe010ec2ac530aaeb434837b1d2a4c2d94d8d9727c9976da2a9c25b5deea634428683a59dd56f4c1dbfcc44
   languageName: node
   linkType: hard
 
@@ -10163,9 +10163,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.2.2
-  resolution: "tar@npm:8.2.2"
-  checksum: 10c0/9a1e16ef4807cdb84dba9629dd55a23fa96fb1031cc2f6a51df464b58fe70a330c5d7cf9dd52fdd64948a2c996ca1dd7f4373247906637462b1e70f6572a29ba
+  version: 8.2.3
+  resolution: "tar@npm:8.2.3"
+  checksum: 10c0/a77d440c82e2bca987b5213d13d93cf631f8b907fc96acdc304d8ff0edb195ab37f042c891bd45f7fe9ce82c692c8ee04f2c7bdb9f370d47e70fbe827a3cc2aa
   languageName: node
   linkType: hard
 

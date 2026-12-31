@@ -687,9 +687,9 @@ packages:
     resolution: {integrity: sha512-zAzqqV/Av2LuPBiblMzAo0i4kn1ws+9gtJwberWn7c5XkbrhCwCyAH6ru1bhOaQ30A3HXgl00ZJaqKWUgYNCQA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@es-joy/jsdoccomment@1.2.14':
-    resolution: {integrity: sha512-xgrHwTWw44XS2vGr8ED2JIebSm+F7L8xeWwN4q1x4OgA5yJSoIkzyg/fg1dJfYEn3cnDtBUgd0sS8YITegsBFA==}
-    engines: {node: ^22.22.2 || >=24.15.0}
+  '@es-joy/jsdoccomment@1.2.15':
+    resolution: {integrity: sha512-mBr9AyKmpB9pQk6/TIvJX+hY+bqMZgOcuXSd9EyGEDj6OmrWLqV9vqWd4dpsPw9RG/Tyq+KmE7pw1+z6X16gXA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@es-joy/resolve.exports@1.2.0':
     resolution: {integrity: sha512-Q9hjxWI5xBM+qW2enxfe8wDKdFWMfd0Z29k5ZJnuBqD/CasY5Zryj09aCA6owbGATWz+39p5uIdaHXpopOcG8g==}
@@ -1341,8 +1341,8 @@ packages:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
 
-  '@react-hookz/web@26.1.1':
-    resolution: {integrity: sha512-Xao3pHulRRW+TRGzolPzhlyIw4STm877OWfZkK4Wp+Azgvv1tBKMkoVUUa6kp22ko7BDBbmADf/RcRQOFJGD5w==}
+  '@react-hookz/web@26.1.4':
+    resolution: {integrity: sha512-qCWIDIirRYA3zSjlZOZq4Xat6u/jGzV7NEoQkkKROn6eMPD9OLcyfZbWbB62WFzUb3G/x2OroJuI4AlJucoLhw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       js-cookie: '>=3.0.6'
@@ -3525,8 +3525,8 @@ packages:
     resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
     engines: {node: '>=16 || 14 >=14.17'}
 
-  minimizer-webpack-plugin@5.16.2:
-    resolution: {integrity: sha512-qmfj7mgZ5d70MBx5pzX9kFuOo2CKJl5Vsg+deZsVWtnAhNcxCEjhfVIDJlyNotDOcxFVdgaHjhAvjDG1/TuHSQ==}
+  minimizer-webpack-plugin@5.16.3:
+    resolution: {integrity: sha512-zNLr2mFgEdxh82a73iYXiTWcEPAJwUwDxcwVIjOchnVeqmD+MGaLTrdNfVAZp3+I5j0GGFMV0kGcZ5T5W3kk8A==}
     engines: {node: '>= 10.13.0'}
     peerDependencies:
       '@minify-html/node': '*'
@@ -4243,8 +4243,8 @@ packages:
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
-  schema-utils@4.8.7:
-    resolution: {integrity: sha512-TL0+BLZQMYoG5cSl7jn7SnQKYXMZPrffVBvvQHI47awo/mYo708xdEepGvK6LZ+Y1in9lo7EfcrO7R//OQifZQ==}
+  schema-utils@4.8.8:
+    resolution: {integrity: sha512-wwFYd8/1KlKvV3MV5zGIr0EjWXyex+2OMrtQSDmhtQDLOYeTpW03esDLL5gYpkSeu8umKhz/0yn5XeO5LHV60g==}
     engines: {node: '>= 10.13.0'}
     hasBin: true
     peerDependencies:
@@ -5465,7 +5465,7 @@ snapshots:
     dependencies:
       '@es-joy/estraverse': 7.1.1
       '@es-joy/esutils': 3.0.1
-      '@es-joy/jsdoccomment': 1.2.14
+      '@es-joy/jsdoccomment': 1.2.15
       '@types/estree': 1.0.11
       esprima: 4.0.1
       optionator: 0.9.4
@@ -5478,7 +5478,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  '@es-joy/jsdoccomment@1.2.14':
+  '@es-joy/jsdoccomment@1.2.15':
     dependencies:
       '@types/estree': 1.0.11
       '@typescript-eslint/types': 8.77.0
@@ -5578,7 +5578,7 @@ snapshots:
       '@grafana/i18n': 13.4.1(@types/react@19.3.4)(eslint@9.39.5(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)(typescript@5.9.3)
       '@grafana/schema': 13.4.1
       '@leeoniya/ufuzzy': 1.0.19
-      '@react-hookz/web': 26.1.1(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-hookz/web': 26.1.4(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/d3-interpolate': 3.0.4
       '@types/luxon': 3.7.6
       '@types/string-hash': 1.1.3
@@ -6521,7 +6521,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@react-hookz/web@26.1.1(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@react-hookz/web@26.1.4(js-cookie@3.0.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ver0/deep-equal': 2.1.2
       react: 19.3.1
@@ -7420,7 +7420,7 @@ snapshots:
     dependencies:
       glob-parent: 6.0.2
       normalize-path: 3.0.0
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       serialize-javascript: 7.1.6
       tinyglobby: 0.2.17
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
@@ -7793,7 +7793,7 @@ snapshots:
   eslint-plugin-jsdoc@65.10.4(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3):
     dependencies:
       '@es-joy/escodegen': 5.0.2
-      '@es-joy/jsdoccomment': 1.2.14
+      '@es-joy/jsdoccomment': 1.2.15
       '@es-joy/resolve.exports': 1.2.0
       '@typescript-eslint/utils': 8.77.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
       are-docs-informative: 0.1.2
@@ -7866,7 +7866,7 @@ snapshots:
       eslint: 9.39.5(supports-color@8.1.1)
       micromatch: 4.0.8
       normalize-path: 3.0.0
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
 
   eslint@9.39.5(supports-color@8.1.1):
@@ -8046,7 +8046,7 @@ snapshots:
       memfs: 3.6.0
       minimatch: 9.0.9
       node-abort-controller: 3.1.1
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       semver: 7.8.6
       tapable: 2.3.6
       typescript: 5.9.3
@@ -9021,10 +9021,10 @@ snapshots:
     dependencies:
       brace-expansion: 2.1.8
 
-  minimizer-webpack-plugin@5.16.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack@5.114.4):
+  minimizer-webpack-plugin@5.16.3(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack@5.114.4):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       terser: 5.51.4
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
     optionalDependencies:
@@ -9707,7 +9707,7 @@ snapshots:
 
   scheduler@0.28.0: {}
 
-  schema-utils@4.8.7(webpack@5.114.4):
+  schema-utils@4.8.8(webpack@5.114.4):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.21.0
@@ -10046,7 +10046,7 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       terser: 5.51.4
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
     optionalDependencies:
@@ -10313,7 +10313,7 @@ snapshots:
     dependencies:
       anymatch: 3.1.3
       portfinder: 1.0.38(supports-color@8.1.1)
-      schema-utils: 4.8.7(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       tiny-lr: 1.1.1(supports-color@8.1.1)
       webpack: 5.114.4(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack-cli@8.0.0)
     transitivePeerDependencies:
@@ -10347,8 +10347,8 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.12
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack@5.114.4)
-      schema-utils: 4.8.7(webpack@5.114.4)
+      minimizer-webpack-plugin: 5.16.3(@swc/core@1.16.32(@swc/helpers@0.5.24))(postcss@8.5.35)(webpack@5.114.4)
+      schema-utils: 4.8.8(webpack@5.114.4)
       tapable: 2.3.6
       watchpack: 2.8.1
       webpack-sources: 3.8.1
