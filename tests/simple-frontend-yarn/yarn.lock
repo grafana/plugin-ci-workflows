@@ -11222,12 +11222,12 @@ __metadata:
   linkType: hard
 
 "zarrita@npm:^0.7.1":
-  version: 0.7.7
-  resolution: "zarrita@npm:0.7.7"
+  version: 0.7.8
+  resolution: "zarrita@npm:0.7.8"
   dependencies:
     "@zarrita/storage": "npm:^0.2.1"
     numcodecs: "npm:^0.3.2"
-  checksum: 10c0/366c5274d87417665a7c2f9c8c69119c716bcd61f5a02b2a6db14309ed9046192526d54871b212af59972067ecb6022d2c28acbc8c034cc34ca8256168d12573
+  checksum: 10c0/bd2cc2f888bae030ea78ed1a67c1bed0c8a6032783f89119d8bb1c0043d926261f58b8dd4ebd19bedf11573e4306a6dd1fb42dd47ec09f5667e3f3893f74ecae
   languageName: node
   linkType: hard
 

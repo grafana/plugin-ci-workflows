@@ -4990,8 +4990,8 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zarrita@0.7.7:
-    resolution: {integrity: sha512-OxqPFBEHbqtupl3Y9ZX37nXrAbk0UljXdr6ykHiFaz/1vXnb9/EYHXCWjPQ3syc4Ssdu//s8INVgeJHThMF8dA==}
+  zarrita@0.7.8:
+    resolution: {integrity: sha512-R1ggwMGT8oMkoem8QoKaMgdf96tCnR/dP78GBX2wD0jBlX/f7bpHVxeYJ5sspp4bFsfXqW8Poe9XRzI79Fdu8A==}
 
   zod-validation-error@4.0.2:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
@@ -9128,7 +9128,7 @@ snapshots:
       geotiff: 3.1.0-beta.0
       pbf: 5.1.2
       rbush: 4.0.1
-      zarrita: 0.7.7
+      zarrita: 0.7.8
 
   onetime@5.1.2:
     dependencies:
@@ -10494,7 +10494,7 @@ snapshots:
 
   yocto-queue@0.1.0: {}
 
-  zarrita@0.7.7:
+  zarrita@0.7.8:
     dependencies:
       '@zarrita/storage': 0.2.1
       numcodecs: 0.3.2
