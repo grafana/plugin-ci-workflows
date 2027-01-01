@@ -3,6 +3,7 @@
 # `main` branch instead of a specific version tag. This is complementary to the
 # `release-please PR: Update tagged references` workflow, which updates the
 # references to point to specific version tags when a new release is created.
+# The PR is approved and auto-merged once the required checks pass.
 name: "release-please: Restore rolling release"
 
 on:
@@ -65,6 +66,7 @@ jobs:
             actions/plugins/**
 
       - name: Create PR
+        id: create-pr
         if: steps.switch-references.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
@@ -85,3 +87,26 @@ jobs:
             -->
           sign-commits: true
           token: ${{ steps.generate-github-token.outputs.token }}
+
+      - name: Enable auto-merge
+        if: steps.create-pr.outputs.pull-request-number != ''
+        run: gh pr merge "${PR_URL}" --auto --squash
+        env:
+          GH_TOKEN: ${{ steps.generate-github-token.outputs.token }}
+          PR_URL: ${{ steps.create-pr.outputs.pull-request-url }}
+        shell: bash
+
+      # The bot opened the PR, so it can't approve it. The workflow token approves as github-actions instead.
+      # Pinned to the commit created above, so anything pushed to the branch later still needs a human.
+      - name: Approve PR
+        if: steps.create-pr.outputs.pull-request-number != ''
+        run: |
+          gh api --silent -X POST "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews" \
+            -f commit_id="${HEAD_SHA}" \
+            -f event=APPROVE \
+            -f body="Automated approval: this commit only switches the tagged references back to main."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.create-pr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.create-pr.outputs.pull-request-head-sha }}
+        shell: bash
